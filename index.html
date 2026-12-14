@@ -1,88 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tyrannical Games</title>
-	<link rel="icon" type="image/png" href="assets/favicon.png">
-	<link rel="shortcut icon" href="assets/Favicon.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121917">
+  <meta name="description" content="Seven Skies is a co-op voxel RPG in development at Tyrannical Games. Build a skyship, gather your crew and shape the wars between rival factions.">
+  <meta property="og:title" content="Seven Skies | Tyrannical Games">
+  <meta property="og:description" content="Build your skyship, gather your crew, and chart your own course through a world at war.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/campfire.webp">
+  <title>Seven Skies | Tyrannical Games</title>
+  <link rel="icon" href="media/tyrannical/Tyrannical_Small_Logo.png" type="image/png">
+  <link rel="preload" as="image" href="media/campfire.webp" imagesrcset="media/campfire-small.webp 960w, media/campfire.webp 2304w" imagesizes="(max-width: 650px) 760px, 100vw">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="shipwright.css">
+  <link rel="stylesheet" href="classes.css">
+  <script defer src="site.js"></script>
 </head>
 <body>
-    <header class="navbar">
-        <div class="logo">
-            <img src="assets/logo.png" alt="Tyrannical Games Logo">
-            <h1>Tyrannical Games</h1>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+    <symbol id="helm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.7"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2v8m0 4v8M2 12h8m4 0h8M5 5l5.5 5.5m3 3L19 19M19 5l-5.5 5.5m-3 3L5 19"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5v5"/></symbol>
+    <symbol id="swords" viewBox="0 0 24 24"><path d="m3 3 4 1 10 11-2 2L4 7zm18 0-4 1-4 5m-4 4-2 2 2 2 3-3m2 4 5-5m-2 3 4 5m-11-3-5-5m2 3-4 5"/></symbol>
+    <symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1"/><circle cx="8" cy="9" r="1.4"/><path d="m3 17 5-4 4 3 5-7 4 5"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M20 4l-2.3 2.3M6.3 17.7 4 20"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.3A9.2 9.2 0 0 1 9.7 3.1a9.2 9.2 0 1 0 11.2 11.2Z"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="header-inner wrap">
+      <a class="studio-logo" href="#overview" aria-label="Tyrannical Games home">
+        <img class="studio-helmet" src="media/tyrannical/Tyrannical_Small_Logo.png" width="774" height="774" alt="">
+        <img class="studio-wordmark" src="media/tyrannical/Tyrannical_Text.png" width="1381" height="591" alt="Tyrannical Games">
+      </a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#overview" aria-current="location">Overview</a><a href="#highcrest">The world</a><a href="#field-guide">Field Guide</a><a href="#gallery">Gallery</a><a href="#studio">Studio</a>
+      </nav>
+      <div class="header-actions"><a class="kit" href="media/seven-skies-press-kit.zip" download>Press kit <svg class="ico"><use href="#out"/></svg></a><button id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><svg class="ico"><use href="#menu"/></svg></button></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="game-title">
+      <div class="hero-photos" aria-hidden="true"><img id="hero-first" class="hero-photo visible" src="media/campfire.webp" srcset="media/campfire-small.webp 960w, media/campfire.webp 2304w" sizes="(max-width: 650px) 760px, 100vw" alt="" fetchpriority="high"><img id="hero-back" class="hero-photo" alt=""></div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-label"><span class="signal"></span> An online co-op voxel RPG</p>
+          <h1 id="game-title">Seven Skies</h1>
+          <p class="hero-summary">Build your skyship, gather your crew, and chart your own course through a world at war. Explore floating islands, discover bustling cities and forgotten dungeons, and forge alliances with rival factions in this open-world co-op RPG.</p>
+          <div class="hero-actions"><a href="#highcrest" class="button primary">Explore the world <svg class="ico"><use href="#arrow"/></svg></a><a href="#gallery" class="button secondary"><svg class="ico"><use href="#image"/></svg> Screenshots</a></div>
         </div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#games">Games</a></li>
-                <li><a href="#news">News</a></li>
-                <li><a href="#contact">Contact Us</a></li>
-            </ul>
-            <div class="menu-toggle" id="mobile-menu">&#9776;</div>
-        </nav>
-    </header>
-
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h2>Forged in Blood and Code</h2>
-            <p>Tyrannical Games was founded by ex-Rockstar Games developers with one mission: to challenge what games can be. We believe games are the ultimate form of media, combining the storytelling of film, the emotion of music, and the raw power of player choice.</p>
-            <a href="#games" class="btn">Explore The Lord's Sanguine</a>
+        <div class="hero-foot">
+          <div class="dev-state"><span></span> In development <i></i> PC</div>
+          <div class="scene-controls" role="group" aria-label="Featured scenes">
+            <span class="sr-only" id="scene-name" role="status">Dwarf in Royal Guard armour by the campfire</span>
+            <button id="swap-traveler" type="button" aria-describedby="scene-name">Swap traveler <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0 1 16-3l2 3m0-6v6h-6M21 15a9 9 0 0 1-16 3l-2-3m0 6v-6h6"/></svg></button>
+            <button class="square prev" id="scene-prev" aria-label="Previous featured scene"><svg class="ico"><use href="#chev"/></svg></button>
+            <div id="scene-strip"></div>
+            <button class="square" id="scene-next" aria-label="Next featured scene"><svg class="ico"><use href="#chev"/></svg></button>
+          </div>
         </div>
+      </div>
     </section>
-
-    <section id="games" class="games-section">
-        <h2>Our Games</h2>
-        <div class="game-card">
-            <img src="assets/LordsSanguine/Banner_Upscaled.png" alt="The Lord’s Sanguine" class="game-banner">
-            <p>When the sun fell and the <span class="red-accent">vampire lords</span> claimed the throne, humanity's last hope was forged in blood.</p>
-			<p>In <span class="red-accent">The Lord's Sanguine</span>, a dark action RPG blending roguelite combat and settlement survival, you are humanity's <span class="red-accent">last bastion</span> against a vampire aristocracy. Build a haven for your people, gather resources, command your armies, and slay the ancient vampire lords who rule from their castles and forests.</p>
-			<p>Steal their blood through forbidden powers to grow stronger, but every drop pulls you closer to <span class="red-accent">corruption</span>. Will you <span class="red-accent">purify</span> your soul... or <span class="red-accent">embrace the darkness</span> to save what remains?</p>
-			<p>The Lord's Sanguine is currently in development by Tyrannical Games. Follow for more news and updates!</p>
-            <div class="gallery">
-                <img src="assets/LordsSanguine/Cover_Art_Nun.png" alt="Screenshot 1">
-                <img src="assets/LordsSanguine/Text_Logo.png" alt="Screenshot 2">
-                <img src="assets/LordsSanguine/Wolf_Art.png" alt="Screenshot 3">
+    <section id="highcrest" class="world section" aria-labelledby="world-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="world-title">Beyond Highcrest</h2>
+        </div>
+        <div class="comparison">
+          <img loading="lazy" src="media/highcrest-night.webp" srcset="media/highcrest-night-small.webp 960w, media/highcrest-night.webp 1920w" sizes="(max-width: 650px) 640px, 88vw" alt="Highcrest’s market square lit by lanterns at night.">
+          <img loading="lazy" class="daylight" src="media/highcrest-day.webp" srcset="media/highcrest-day-small.webp 960w, media/highcrest-day.webp 1920w" sizes="(max-width: 650px) 640px, 88vw" alt="The same view of the market and clock tower by day.">
+          <input type="range" id="daylight" aria-label="Daylight visible in Highcrest" min="0" max="100" value="52">
+          <span class="divider" aria-hidden="true"><span><svg class="ico"><use href="#split"/></svg></span></span>
+        </div>
+        <div class="world-controls">
+          <button data-daylight="100" aria-label="Show full daylight view"><svg class="ico"><use href="#sun"/></svg>Day</button>
+          <button id="compare-help" data-daylight="52">Reset view</button>
+          <button data-daylight="0" aria-label="Show full night view">Night<svg class="ico"><use href="#moon"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="field-guide" class="guide section">
+      <div class="wrap">
+        <div class="section-heading"><h2>Field Guide</h2></div>
+        <div id="guide-cards" class="guide-grid">
+          <a class="guide-card" data-guide="ship" href="#shipwright">
+            <img src="media/skyport-small.webp" alt="" loading="lazy"><span class="card-shade"></span><strong>Refit your ship</strong><span class="round-arrow"><svg class="ico"><use href="#out"/></svg></span>
+          </a>
+          <a class="guide-card" data-guide="classes" href="#classes">
+            <img src="media/market-small.webp" alt="" loading="lazy">
+            <span class="class-seals"><img src="media/classes/Ranger.svg" alt=""><img src="media/classes/Warrior.svg" alt=""><img src="media/classes/Wizard.svg" alt=""></span>
+            <span class="card-shade"></span><strong>Meet the classes</strong><span class="round-arrow"><svg class="ico"><use href="#out"/></svg></span>
+          </a>
+          <a class="guide-card" data-guide="rune" href="#voxel-of-power">
+            <img src="media/rune-art.webp" alt="" loading="lazy"><span class="card-shade"></span><strong>Voxel of Power</strong><span class="round-arrow"><svg class="ico"><use href="#out"/></svg></span>
+          </a>
+        </div>
+        <div id="guide-workspace" hidden>
+          <div class="guide-toolbar">
+            <div class="exhibit-select" role="group" aria-label="Explore the field guide">
+              <a href="#shipwright"><svg class="ico" aria-hidden="true"><use href="#helm"/></svg>Shipwright</a>
+              <a href="#classes"><svg class="ico" aria-hidden="true"><use href="#swords"/></svg>Classes</a>
+              <a href="#voxel-of-power"><svg class="ico" aria-hidden="true"><use href="#cube"/></svg>Voxel of Power</a>
             </div>
+            <a class="close-exhibit" href="#field-guide" aria-label="Close viewer and return to field guide"><svg class="ico" aria-hidden="true"><use href="#close"/></svg><span>Close</span></a>
+          </div>
+          <p id="exhibit-status" role="status" hidden></p>
+          <section id="shipwright" data-exhibit hidden aria-label="The Shipwright"><h3 class="sr-only">The Shipwright</h3>
+<div class="workbench">
+      <section class="drydock" aria-label="Explorer model viewer">
+        <div class="viewport">
+          <div class="ship-caption"><span>Skyship</span><h2>Explorer</h2></div>
+          <img id="ship-poster" src="media/ship-detail.webp" alt="The Explorer, a timber skyship with a cream and crimson balloon.">
+          <canvas id="ship-canvas" tabindex="0" aria-label="3D Explorer. Arrow keys orbit. Plus and minus zoom. Home resets the view." hidden></canvas>
+          <div id="pins"></div>
         </div>
-    </section>
-
-    <section id="news" class="news-section">
-        <h2>Latest News</h2>
-        <div class="news-grid">
-            <article class="news-card">
-				<video autoplay muted loop playsinline>
-					<source src="assets/MovementClip.mp4" type="video/mp4">
-				</video>
-                <h3>Dev Update #1</h3>
-				<p>We've begun work on the movement systems for the player character. This includes wall sliding, grabbing ledges, and rolling!</p>
-            </article>
-            <article class="news-card">
-				<img src="assets/TyrannicalGames_Resized16x9.png" alt="Studio Launch">
-                <h3>Studio Launch</h3>
-                <p>Tyrannical Games officially opens its doors. Formed by ex-Rockstar Games employees, we aim to create unforgettable worlds and mechanics.</p>
-            </article>
+        <div class="view-tools"><span id="view-help">Drag to orbit &middot; Scroll or pinch to zoom</span><div id="camera-tools">
+          <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="ship-overview">Whole ship</button>
+        </div></div>
+      </section>
+      <section class="refit" id="refit" aria-labelledby="fit-title">
+        <h2 id="fit-title">Ship fittings</h2>
+        <div id="mounts" role="group" aria-label="Select a mount"></div>
+        <h3 id="slot-label"></h3><div id="choices" role="group" aria-labelledby="slot-label"></div>
+        <p id="part-copy"></p><table id="specs" aria-label="Fitting performance comparison"></table>
+        <button type="button" id="see-fitting" hidden>View fitted part on ship &uarr;</button>
+        <span class="sr-only" role="status" id="announcement"></span>
+      </section>
+    </div>
+</section>
+          <section id="classes" data-exhibit hidden aria-label="The classes"><h3 class="sr-only">The classes</h3>
+<div id="class-roster" role="group" aria-label="Choose a class">
+    <button data-class="Warrior" aria-pressed="true"><img src="media/classes/Warrior.svg" alt="">Warrior</button>
+    <button data-class="Ranger" aria-pressed="false"><img src="media/classes/Ranger.svg" alt="">Ranger</button>
+    <button data-class="Wizard" aria-pressed="false"><img src="media/classes/Wizard.svg" alt="">Wizard</button>
+  </div>
+  <section id="character-stage" data-active="Warrior" aria-labelledby="class-name">
+    <div class="class-view"><canvas id="figure" tabindex="0" hidden aria-label="3D character. Drag or use arrow keys to orbit, plus and minus to zoom, Home to reset."></canvas>
+      <img id="portrait" src="media/classes/Warrior.png" alt="Dwarf Warrior in Royal Guard plate">
+      <div class="figure-tools" hidden><span>Drag to rotate</span><button id="less" aria-label="Zoom out">&minus;</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="motion">Pause idle</button></div>
+    </div>
+    <div class="class-info" aria-live="polite"><img id="class-crest" src="media/classes/Warrior.svg" alt="">
+      <h2 id="class-name">Warrior</h2><p id="class-desc">Meet danger at close quarters. Catch a blow on your shield, then step in with steel.</p>
+      <h3>Showcase loadout</h3><dl><dt>Race</dt><dd id="race">Dwarf</dd><dt>Armour</dt><dd id="armour">Royal Guard</dd><dt>Arms</dt><dd id="arms">Royal Guard Sword &amp; Shield</dd></dl>
+    </div>
+  </section>
+</section>
+          <section id="voxel-of-power" class="story-exhibit" data-exhibit hidden aria-labelledby="voxel-title">
+            <img class="dialog-art" src="media/runes.webp" loading="lazy" alt="Connected runeplates on one face of the Voxel.">
+            <div class="dialog-details">
+              <h3 class="story-title" id="voxel-title">Voxel of Power</h3>
+              <p>Your class and ancestry each unlock a face of the Voxel. Link runeplates to the centre to activate them.</p>
+              <div class="demo rune-demo">
+                <div class="mini-grid" aria-hidden="true"></div>
+                <div>
+                  <h3>Ironward</h3>
+                  <div class="switches"><button type="button" id="move-plate">Connect plate</button></div>
+                  <p id="plate-state" role="status"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <a class="guide-return" href="#field-guide">&larr; Back to field guide</a>
         </div>
+        <noscript>Enable JavaScript to use the interactive field guide.</noscript>
+      </div>
     </section>
-
-    <section id="contact" class="contact-section">
-        <h2>Contact Us</h2>
-        <p>Got questions, press inquiries, or partnership ideas? Reach out to us:</p>
-        <p><a href="mailto:brady@tyrannicalgames.ca">brady@tyrannicalgames.ca</a></p>
-        <div class="socials">
-            <a href="https://www.youtube.com/@TyrannicalGames">YouTube</a>
-			<a href="https://x.com/TyrannicalGames">X</a>
-            <a href="https://discord.gg/vkxXFNTVEf">Discord</a>
-			<a href="https://www.facebook.com/profile.php?id=61583665402440">Facebook</a>
+    <section id="gallery" class="gallery section">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Screenshots</h2>
+          <div class="filters" aria-label="Filter gallery images" role="group">
+            <button data-filter="All" aria-pressed="true">All</button>
+            <button data-filter="Characters" aria-pressed="false">Characters</button>
+            <button data-filter="World" aria-pressed="false">World</button>
+            <button data-filter="Adventure" aria-pressed="false">Adventure</button>
+          </div>
         </div>
+        <div class="gallery-grid" id="gallery-items"></div><p class="sr-only" id="gallery-status" aria-live="polite"></p>
+        <noscript><img class="noscript-photo" src="media/skyport.webp" alt="The skyship moored above Highcrest."></noscript>
+      </div>
     </section>
-
-    <footer class="footer">
-        <p>© 2025 Tyrannical Games. All Rights Reserved.</p>
-    </footer>
+    <section id="studio" class="studio" aria-labelledby="studio-title">
+      <div class="wrap studio-inner">
+        <img class="studio-art" src="media/tyrannical/Tyrannical_Logo_Splash.png" width="1000" height="1000" loading="lazy" alt="">
+        <div class="studio-story">
+          <p class="eyebrow"><span class="rule"></span> The studio behind Seven Skies</p>
+          <h2 id="studio-title">Tyrannical Games</h2>
+          <p>Tyrannical Games is a game development studio founded by former Rockstar Games developers, with a shared passion for immersive storytelling.</p>
+          <p>We believe games bring together the storytelling of cinema, the emotional power of music, and something uniquely their own. They give you the freedom to decide how the story unfolds.</p>
+          <div class="studio-links">
+            <a href="mailto:brady@tyrannicalgames.ca" class="button secondary">Contact the team <svg class="ico" aria-hidden="true"><use href="#mail"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Tyrannical Games</span>
+      <a href="#overview">Back to top ↑</a>
+    </div>
+  </footer>
+  <dialog id="lightbox" class="lightbox" aria-label="Screenshot viewer">
+    <a class="text-link" id="photo-original" target="_blank" rel="noopener">Full size <svg class="ico"><use href="#out"/></svg></a>
+    <button id="inspect-class" class="text-link" hidden>View class in 3D</button>
+    <div class="photo-controls">
+      <button class="square prev" id="photo-prev" aria-label="Previous image"><svg class="ico"><use href="#chev"/></svg></button>
+      <span id="photo-count" role="status"></span>
+      <button class="square" id="photo-next" aria-label="Next image"><svg class="ico"><use href="#chev"/></svg></button>
+    </div>
+    <button class="square dialog-close" aria-label="Close image"><svg class="ico"><use href="#close"/></svg></button>
+    <img id="full-photo" alt="">
+  </dialog>
 </body>
 </html>

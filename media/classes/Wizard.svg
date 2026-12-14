@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<path d="M48 3 76 13 89 29 86 60 74 78 48 92 22 78 10 60 7 29 20 13Z" fill="#232537"/>
+<path d="M48 6 75 16 85 30 82 59 71 75 48 88 25 75 14 59 11 30 22 16Z" fill="#3e355a" stroke="#8e7fa6" stroke-width="1.5"/>
+<path d="M48 10 72 19M14 31l3 26M27 74l21 11 20-11" fill="none" stroke="#d9be8e" stroke-width="1.5"/>
+<path d="M48 12 73 22 77 34 73 58 64 70 48 79 32 70 22 57 18 34 24 23Z" fill="#232537"/>
+<path d="M26 58Q46 74 72 53Q65 70 48 73Q34 73 26 64z" fill="#b09771"/>
+<path d="M27 57Q45 70 69 55Q58 68 44 68Q33 67 27 63Z" fill="#f1d7a1"/>
+<path d="M46 73l5-3 1 9-4 4-3-4z" fill="#ceb382"/>
+<path d="M46 17l12 15-4 19-9 12-10-16 1-16z" fill="#836cba" stroke="#322e48" stroke-width="2"/>
+<path d="M46 17l1 21-11-7z" fill="#fcf0da"/>
+<path d="M46 17l12 15-11 6z" fill="#dbcdff"/>
+<path d="M47 38l11-6-4 19-9 12z" fill="#987cdb"/>
+<path d="M36 31l11 7-2 25-10-16z" fill="#b8a4e3"/>
+<path d="M36 31l11 7 11-6M47 38l-2 24" fill="none" stroke="#e4d6f8" stroke-width="1.2"/>
+<path d="M68 22l1.8 5.7L75 30l-5.2 1.8L68 38l-1.7-6.2L61 30l5.3-2.3zM24 37l1.3 4.2L29 43l-3.7 1.5L24 49l-1.2-4.5L19 43l3.8-1.8z" fill="#eedcb9"/>
+<circle cx="65" cy="45" r="1.7" fill="#c7b2ed"/><circle cx="33" cy="22" r="1.5" fill="#e8deb8"/>
+</svg>
