@@ -15,8 +15,8 @@ let travelerIndex = 0;
 const scenes = [
   { file: "campfire", name: "By the campfire" },
   { file: "skyport", name: "Highcrest Skyport", focus: "76%" },
-  { file: "sundered-sands", name: "The Sundered Sands", focus: "55%" },
-  { file: "open-skies", name: "The open skies illustration", focus: "87%", artwork: true }
+  { file: "bear", name: "Bear country", focus: "49%" },
+  { file: "sundered-sands", name: "The Sundered Sands", focus: "55%" }
 ];
 let selectedScene = 0;
 let sceneRequest = 0;
@@ -25,7 +25,7 @@ const sceneButtons = scenes.map((scene, index) => {
   const button = document.createElement("button");
   button.setAttribute("aria-label", scene.name);
   button.setAttribute("aria-pressed", String(index === 0));
-  button.innerHTML = '<img alt="" fetchpriority="low" src="media/' + scene.file + (scene.artwork ? "" : "-small") + '.webp">';
+  button.innerHTML = '<img alt="" fetchpriority="low" src="media/' + scene.file + '-small.webp">';
   button.addEventListener("click", () => selectScene(index));
   byId("scene-strip").append(button);
   return button;
@@ -39,7 +39,7 @@ async function selectScene(index) {
   const front = heroImages.find(image => image.classList.contains("visible"));
   back.style.setProperty("--focus", scene.focus || "");
   back.sizes = heroImages[0].sizes;
-  back.srcset = scene.artwork ? "" : "media/" + scene.file + "-small.webp 960w, media/" + scene.file + ".webp 2304w";
+  back.srcset = "media/" + scene.file + "-small.webp 960w, media/" + scene.file + ".webp 2304w";
   back.src = "media/" + scene.file + ".webp";
   try {
     await back.decode();
