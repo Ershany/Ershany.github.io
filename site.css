@@ -274,7 +274,7 @@ nav a[aria-current]::after {
   gap: 12px;
 }
 
-.rule,.signal {
+.rule {
   display: inline-block;
   width: 32px;
   height: 1px;
@@ -282,7 +282,7 @@ nav a[aria-current]::after {
   position: relative;
 }
 
-.signal:after,.rule:after {
+.rule:after {
   content: "";
   position: absolute;
   right: 0;
@@ -293,33 +293,26 @@ nav a[aria-current]::after {
   background: var(--gold);
 }
 
-.hero-label {
-  font-size: 11px;
-  letter-spacing: .23em;
-  color: #f0d5a1;
-}
-
-h1,h2,h3,p {
+h2,h3,p {
   margin-top: 0;
 }
 
-h1,h2,h3,.guide-card strong {
+h2,h3,.guide-card strong {
   font-family: var(--display);
   font-weight: normal;
 }
 
-h1 {
-  font-size: clamp(76px,8.4vw,152px);
-  line-height: .99;
-  letter-spacing: -.045em;
-  margin: 16px 0 21px;
-  color: #fff7e3;
-  text-shadow: 0 3px 24px #05120e26;
-  white-space: nowrap;
+#game-title {
+  width: clamp(360px,min(38vw,58svh),550px);
+  max-width: 100%;
+  margin: 0 0 14px;
 }
 
-h1 em {
-  font-weight: normal;
+#game-title img {
+  width: 100%;
+  height: auto;
+  transform: translateX(-5%);
+  filter: drop-shadow(0 4px 10px #04111280);
 }
 
 .hero-summary {
@@ -1322,7 +1315,7 @@ dialog[open] {
   }
   .hero-inner {
     min-height: 0;
-    margin-top: -30px;
+    margin-top: -62px;
     padding-top: 0;
     padding-bottom: 133px;
   }
@@ -1333,14 +1326,12 @@ dialog[open] {
     width: 100%;
     max-width: 490px;
   }
-  .hero-label {
-    font-size: 9px;
-    letter-spacing: .18em;
-    text-shadow: 0 1px 5px #060b0a;
+  #game-title {
+    width: min(86%,340px);
+    margin: 0 auto 10px;
   }
-  h1 {
-    font-size: clamp(52px,16.6vw,90px);
-    margin: 14px 0;
+  #game-title img {
+    transform: none;
   }
   .hero-summary {
     font-size: 16px;
