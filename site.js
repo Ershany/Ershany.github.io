@@ -163,7 +163,7 @@ const galleries = [
   { file: "campfire", type: "Adventure", alt: "A copper-bearded Dwarf in Royal Guard plate rests beside the fire with a skyship reflected in the lake." },
   { file: "skeleton", type: "Adventure", alt: "An Elf Ranger faces a skeleton on a grassy hillside." },
   { file: "ranger", viewer: "Ranger", type: "Characters", alt: "A silver-haired Elf Ranger in dark Rogue leathers draws a Mooncrest Warbow." },
-  { file: "street", type: "World", alt: "The clock tower rises above the tiered streets, market stalls and fountain in Highcrest." },
+  { file: "street", type: "World", alt: "Tamsin, an auburn-haired traveller in a red Lamplighter coat, carries a lantern past the Highcrest fountain at sunset. The clock tower rises above the square." },
   { file: "stag", type: "World", alt: "An antlered deer stands beneath a tree in the Whispering Highlands." },
   { file: "dwarf-gunner", type: "Characters", alt: "A Black Dwarf fires a cannon aboard the Explorer. A bright flash and sparks burst from the muzzle." },
   { file: "warrior", viewer: "Warrior", type: "Characters", alt: "A Dwarf Warrior with a copper beard wears blue and silver Royal Guard plate and carries a sword and shield." },

@@ -560,7 +560,7 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 10%;
+  object-position: center 21%;
 }
 
 .daylight {
@@ -826,7 +826,7 @@ h2 {
   object-fit: cover;
 }
 
-[data-photo="warrior"] img,[data-photo="lamplighter"] img {
+[data-photo="warrior"] img,[data-photo="street"] img {
   object-position: 78% center;
 }
 
