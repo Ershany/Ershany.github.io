@@ -818,6 +818,22 @@ h2 {
   grid-row: span 2;
 }
 
+/* Fill both rows when a filter returns four or five photos. */
+@media(min-width:651px) {
+  .gallery-grid:has(> :last-child:is(:nth-child(4),:nth-child(5))) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .gallery-grid:has(> :nth-child(4):last-child) .photo-card {
+    flex: 1 1 45%;
+    aspect-ratio: 1.75;
+  }
+  .gallery-grid:has(> :nth-child(5):last-child) .photo-card {
+    flex: 1 1 30%;
+    aspect-ratio: 1.75;
+  }
+}
+
 .photo-card img {
   position: absolute;
   inset: 0;
@@ -826,7 +842,7 @@ h2 {
   object-fit: cover;
 }
 
-[data-photo="warrior"] img,[data-photo="street"] img {
+[data-photo="warrior"] img,[data-photo="street"] img,[data-photo="warrens-spider"] img {
   object-position: 78% center;
 }
 
@@ -1424,8 +1440,10 @@ dialog[open] {
   .photo-card {
     aspect-ratio: 1.15;
   }
-  /* Give the gunner the wide slot in the street, stag and gunner trio. */
-  .photo-card:nth-child(3n+1):not([data-photo="street"]),
+  /* Keep all four character shots wide. In All, give the gunner the wide slot. */
+  .gallery-grid:has(> :nth-child(4):last-child) .photo-card,
+  .photo-card:nth-child(3n+1):not(:nth-child(10)),
+  .photo-card:nth-child(5):last-child,
   .photo-card[data-photo="dwarf-gunner"] {
     aspect-ratio: 1.78;
     grid-column: span 2;
