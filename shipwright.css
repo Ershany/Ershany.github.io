@@ -68,3 +68,31 @@
 .yard .return:hover, .viewer-exit a:hover { color: #fff3d7; text-decoration: underline; }
 .viewer-exit { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: .92rem; color: var(--gold); }
 @media(max-width:420px) { .yard .header-inner { gap: 8px; padding-inline: 12px; } .yard .return { padding-inline: 9px; font-size: 13px; } }
+@media(max-width:650px), (pointer:coarse) and (max-height:500px) {
+  .pin::before { content:""; position:absolute; inset:-8px; border-radius:50%; }
+  .view-tools { justify-content:center; padding:8px; gap:6px 12px; }
+  #view-help { max-width:none; font-size:12px; text-align:center; }
+  #camera-tools { display:grid; grid-template-columns:44px 44px 1fr; gap:6px; width:min(100%,270px); }
+  #camera-tools button,#mounts button,#see-fitting { min-width:44px; min-height:44px; font-size:13px; }
+  #zoom-out,#zoom-in { font-size:18px; }
+  #mounts button { line-height:1.25; padding:6px 3px; }
+  .refit h3 { margin-top:18px; }
+  .part-option { gap:6px; }
+  .part-option span { font-size:clamp(17px,4.9vw,20px); }
+  .part-option small,#specs thead th { font-size:12px; }
+  #specs { font-size:14px; }
+  #specs tr>:first-child { width:38%; }
+  #specs th,#specs td { width:31%; padding-block:9px; }
+  #see-fitting { width:100%; }
+}
+@media(max-width:650px) {
+  .workbench { grid-template-columns:minmax(0,1fr); }
+}
+@media(pointer:coarse) and (min-width:651px) and (max-height:500px) {
+  /* Keep the result in view beside the fitting choices on a rotated phone. */
+  .workbench { grid-template-columns:minmax(0,1fr) minmax(290px,42%); overflow:clip; }
+  .drydock { position:sticky; top:61px; height:calc(100svh - 61px); align-self:start; }
+  .viewport { min-height:0; height:auto; flex:1; }
+  .refit { border-left:1px solid #565d4d; border-top:none; }
+  #see-fitting { display:none; }
+}

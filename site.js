@@ -62,24 +62,29 @@ byId("swap-traveler").addEventListener("click", () => {
 byId("scene-prev").addEventListener("click", () => selectScene(selectedScene - 1));
 byId("scene-next").addEventListener("click", () => selectScene(selectedScene + 1));
 
+const phone = matchMedia("(max-width:650px), (pointer:coarse) and (max-height:500px)");
 function swipe(element, navigate) {
   let start;
   element.addEventListener("touchstart", event => {
     start = event.touches.length === 1 ? event.touches[0] : null;
   }, { passive: true });
+  element.addEventListener("touchcancel", () => { start = null; }, { passive: true });
   element.addEventListener("touchend", event => {
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
     start = null;
-    if (Math.abs(dx) > Math.max(48, 1.6 * Math.abs(dy))) navigate(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > Math.max(48, 1.6 * Math.abs(dy))) navigate(dx < 0 ? 1 : -1, event.target);
   });
 }
-swipe(byId("overview"), direction => selectScene(selectedScene + direction));
+swipe(byId("overview"), (direction, target) => {
+  if (!phone.matches || target.closest(".hero-photos")) selectScene(selectedScene + direction);
+});
 
 const daylight = byId("daylight");
+const comparison = daylight.parentElement;
 function updateDaylight() {
-  daylight.parentElement.style.setProperty("--split", daylight.value + "%");
+  comparison.style.setProperty("--split", daylight.value + "%");
   daylight.setAttribute("aria-valuetext", daylight.value + "% day, " + (100 - daylight.value) + "% night");
 }
 daylight.addEventListener("input", updateDaylight);
@@ -89,18 +94,37 @@ function moveDivider(event) {
   daylight.value = (event.clientX - bounds.left) * 100 / bounds.width;
   updateDaylight();
 }
-daylight.addEventListener("pointerdown", event => {
+// A vertical phone scroll that begins on the comparison should leave its split alone.
+let dividerTouch;
+comparison.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0) return;
   event.preventDefault();
+  comparison.setPointerCapture(event.pointerId);
+  if (event.pointerType === "touch" && phone.matches) {
+    dividerTouch = { x: event.clientX, y: event.clientY };
+    return;
+  }
   daylight.focus({ preventScroll: true });
-  daylight.setPointerCapture(event.pointerId);
   moveDivider(event);
 });
 function dragDivider(event) {
-  if (daylight.hasPointerCapture(event.pointerId)) moveDivider(event);
+  if (!comparison.hasPointerCapture(event.pointerId)) return;
+  if (dividerTouch) {
+    const dx = Math.abs(event.clientX - dividerTouch.x);
+    const dy = Math.abs(event.clientY - dividerTouch.y);
+    if (event.type === "pointermove" && Math.max(dx, dy) < 8) return;
+    dividerTouch = null;
+    if (dy > dx && dy >= 8) {
+      comparison.releasePointerCapture(event.pointerId);
+      return;
+    }
+    daylight.focus({ preventScroll: true });
+  }
+  moveDivider(event);
 }
-daylight.addEventListener("pointermove", dragDivider);
-daylight.addEventListener("pointerup", dragDivider);
+comparison.addEventListener("lostpointercapture", () => { dividerTouch = null; });
+comparison.addEventListener("pointermove", dragDivider);
+comparison.addEventListener("pointerup", dragDivider);
 document.querySelectorAll("[data-daylight]").forEach(button => {
   button.addEventListener("click", () => {
     daylight.value = button.dataset.daylight;
@@ -117,8 +141,11 @@ function toggleMenu(open) {
   menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   menuButton.querySelector("use").setAttribute("href", open ? "#close" : "#menu");
 }
-menuButton.addEventListener("click", () => toggleMenu(!nav.classList.contains("open")));
-nav.addEventListener("click", () => toggleMenu(false));
+menuButton.addEventListener("click", event => {
+  const open = !nav.classList.contains("open");
+  toggleMenu(open);
+  if (open && !event.detail) nav.querySelector("a").focus({ preventScroll: true });
+});
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && nav.classList.contains("open")) {
     toggleMenu(false);
@@ -126,10 +153,13 @@ document.addEventListener("keydown", event => {
   }
 });
 document.addEventListener("click", event => {
+  if (nav.classList.contains("open") && !menuButton.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener("focusin", event => {
   if (nav.classList.contains("open") && !event.target.closest(".masthead")) toggleMenu(false);
 });
-matchMedia("(min-width:751px)").addEventListener("change", event => {
-  if (event.matches) toggleMenu(false);
+matchMedia("(max-width:750px), (pointer:coarse) and (max-height:500px)").addEventListener("change", event => {
+  if (!event.matches) toggleMenu(false);
 });
 const navLinks = Array.from(nav.querySelectorAll("a"));
 const sections = navLinks.map(link => byId(link.hash.slice(1)));
@@ -326,6 +356,9 @@ function syncGuide(moveFocus = false) {
   const key = location.hash.slice(1);
   const previous = openExhibit;
   const section = exhibits.get(key);
+  // Once the mobile tabs stick, switching exhibits should reveal the new model.
+  const scrolledPastTop = previous && section && phone.matches &&
+    workspace.getBoundingClientRect().top < document.querySelector(".masthead").offsetHeight;
   openExhibit = section ? key : "";
   cards.hidden = !!section;
   workspace.hidden = !section;
@@ -338,7 +371,7 @@ function syncGuide(moveFocus = false) {
   if (section) {
     prepareExhibit(key, section);
     if (moveFocus) selected.focus({preventScroll:true});
-    if (!previous) workspace.scrollIntoView({block:"start",behavior:"instant"});
+    if (!previous || scrolledPastTop) workspace.scrollIntoView({block:"start",behavior:"instant"});
   } else if (previous) {
     if (key === "field-guide" || !key) {
       const opener = cards.querySelector('a[href="#'+previous+'"]');

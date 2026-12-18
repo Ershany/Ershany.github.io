@@ -1275,7 +1275,7 @@ dialog[open] {
   }
 }
 
-@media(max-width:750px) {
+@media(max-width:750px), (pointer:coarse) and (max-height:500px) {
   html {
     scroll-padding-top: 64px;
   }
@@ -1287,10 +1287,13 @@ dialog[open] {
   }
   #menu-toggle {
     display: grid;
+    width: 44px;
+    height: 44px;
   }
   .kit {
     gap: 7px;
-    font-size: 12px;
+    min-height: 44px;
+    font-size: 13px;
   }
   nav {
     display: none;
@@ -1299,6 +1302,9 @@ dialog[open] {
     right: 0;
     top: 100%;
     height: auto;
+    max-height: calc(100dvh - 61px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: #151e1b;
     border-bottom: 1px solid var(--line);
     padding: 10px var(--gutter) 16px;
@@ -1309,42 +1315,62 @@ dialog[open] {
   nav.open {
     display: flex;
   }
+  .masthead:has(nav.open) + main::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: #050c0ba6;
+    touch-action: none;
+  }
   nav a {
-    padding: 12px 5px;
+    min-height: 50px;
+    padding: 12px;
+    font-size: 16px;
+  }
+  nav a[aria-current] {
+    background: #dfba7812;
   }
   nav a[aria-current]::after {
-    left: 5px;
-    right: auto;
-    width: 28px;
-    bottom: 6px;
+    left: auto;
+    right: 16px;
+    bottom: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
   }
 }
 
-@media(max-width:650px) {
+@media(max-width:650px), (pointer:coarse) and (max-height:500px) {
+  :root {
+    --gutter: clamp(14px,4.6vw,24px);
+  }
   .hero {
-    background: #111c19;
+    background: linear-gradient(#111c19 45%,#0c1615);
   }
   .hero-photos {
     position: relative;
-    height: clamp(240px,min(40svh,80vw),390px);
-    mask-image: linear-gradient(to bottom,#000 62%,#0009 78%,transparent 97%);
+    z-index: auto;
+    height: clamp(240px,min(40svh,80vw),380px);
+    mask-image: linear-gradient(#000 74%,transparent);
+  }
+  .hero-shade {
+    display: none;
   }
   .hero-inner {
     min-height: 0;
-    margin-top: -62px;
+    align-items: center;
     padding-top: 0;
-    padding-bottom: 133px;
-  }
-  .hero-shade {
-    background: linear-gradient(0deg,#0c1615 0%,#101b1909 48%,transparent 73%);
+    padding-bottom: 24px;
   }
   .hero-copy {
-    width: 100%;
-    max-width: 490px;
+    order: 1;
+    width: min(100%,490px);
+    text-align: center;
   }
   #game-title {
-    width: min(86%,340px);
-    margin: 0 auto 10px;
+    width: min(74%,290px);
+    margin: 18px auto 12px;
   }
   #game-title img {
     transform: none;
@@ -1352,64 +1378,186 @@ dialog[open] {
   .hero-summary {
     font-size: 16px;
     line-height: 1.5;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .hero-actions {
     gap: 8px;
     display: grid;
     grid-template-columns: 1.18fr 1fr;
-    max-width: 380px;
+    max-width: 420px;
+    margin-inline: auto;
   }
   .button {
     font-size: 13px;
     padding: 0 6px;
     gap: 8px;
-    min-height: 44px;
+    min-height: 48px;
   }
   .hero-foot {
-    bottom: 23px;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: "meta meta meta" "previous scenes next";
-    align-items: center;
-    row-gap: 10px;
-  }
-  .scene-controls {
     display: contents;
   }
+  /* The picker follows the photo in normal flow. Keep the swap action on
+     the campfire itself even when the introduction wraps onto more lines. */
+  .scene-controls {
+    position: relative;
+    width: min(100%,460px);
+    gap: 8px;
+  }
   #swap-traveler {
-    grid-area: meta;
-    justify-self: end;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    min-height: 44px;
+    padding-inline: 13px;
+    color: #ffe5b1;
+    background: #0c1716e6;
+    border: 1px solid #eac481b3;
+    border-radius: 4px;
+    box-shadow: 0 3px 12px #08100f55;
+    font-size: 13px;
+  }
+  #swap-traveler:active {
+    background: #39402e;
   }
   .dev-state {
-    grid-area: meta;
-    justify-self: start;
+    order: 2;
+    margin-top: 18px;
+    gap: 9px;
+    font-size: 10px;
+    color: var(--muted);
   }
-  #scene-prev { grid-area: previous; }
-  #scene-next { grid-area: next; }
   #scene-strip {
-    grid-area: scenes;
+    flex: 1;
     min-width: 0;
   }
   #scene-strip button {
     width: 0;
     min-width: 0;
     flex: 1;
-    height: 42px;
+    height: clamp(44px,11.5vw,54px);
+  }
+  #scene-strip img[src^="media/campfire"] {
+    object-position: 80% center;
   }
   .square {
-    width: 38px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
+  }
+  .square>.ico {
+    width: 19px;
+    height: 19px;
+  }
+  .section {
+    padding-block: 36px;
+  }
+  /* Let the page scroll before a horizontal drag commits to a time of day.
+     Keyboard users still interact directly with the native range input. */
+  .comparison {
+    touch-action: pan-y pinch-zoom;
+    cursor: ew-resize;
+  }
+  .comparison img,#daylight {
+    pointer-events: none;
+  }
+  .filters button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .footer-inner a,.guide-return {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media(max-width:650px) and (max-height:720px) {
+  .hero-photos {
+    height: clamp(240px,36svh,260px);
+  }
+  #game-title {
+    width: min(66%,230px);
+    margin: 12px auto 6px;
+  }
+  .hero-summary {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+}
+
+@media(pointer:coarse) and (min-width:651px) and (max-height:500px) {
+  :root {
+    --gutter: 16px;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-rows: minmax(236px,auto) auto;
+    column-gap: 16px;
+    padding: 0 16px 10px 0;
+  }
+  .hero-inner {
+    display: contents;
+  }
+  .hero-photos {
+    grid-area: 1 / 1;
+    height: 100%;
+  }
+  .hero-photo {
+    object-position: var(--focus,75%) 46%;
+  }
+  .scene-controls {
+    grid-area: 2 / 1;
+    justify-self: center;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  #scene-strip button {
+    height: 44px;
+  }
+  #swap-traveler {
+    right: 8px;
+  }
+  .hero-copy {
+    grid-area: 1 / 2;
+    place-self: center;
+  }
+  #game-title {
+    width: min(54%,186px);
+    margin: 8px auto;
+  }
+  .hero-summary {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .hero-actions .button {
+    min-height: 44px;
+  }
+  .dev-state {
+    grid-area: 2 / 2;
+    place-self: center;
+    margin: 0;
   }
   .comparison {
-    aspect-ratio: 1.08;
+    aspect-ratio: 2.15;
+  }
+  .filters button {
+    padding-inline: 9px;
+  }
+}
+
+@media(max-width:650px) {
+  .comparison {
+    aspect-ratio: 1.18;
   }
   #compare-help {
     font-size: 13px;
   }
   .world-controls button {
     gap: 6px;
-    font-size: 10px;
+    font-size: 12px;
+    padding-inline: 6px;
   }
   .section-heading {
     align-items: start;
@@ -1438,7 +1586,16 @@ dialog[open] {
     gap: 10px;
   }
   .photo-card {
-    aspect-ratio: 1.15;
+    aspect-ratio: 1.32;
+  }
+  [data-photo="campfire"] img {
+    object-position: 80% center;
+  }
+  [data-photo="skeleton"] img {
+    object-position: 30% center;
+  }
+  [data-photo="sundered-sands"] img {
+    object-position: 84% center;
   }
   /* Keep all four character shots wide. In All, give the gunner the wide slot. */
   .gallery-grid:has(> :nth-child(4):last-child) .photo-card,
@@ -1454,8 +1611,8 @@ dialog[open] {
     gap: 2px;
   }
   .filters button {
-    padding: 9px 4px;
-    font-size: 12px;
+    padding: 6px 3px;
+    font-size: 13px;
     flex: 1 0 auto;
   }
   .studio::before {
@@ -1483,7 +1640,10 @@ dialog[open] {
   }
   .footer-inner {
     flex-wrap: wrap;
-    row-gap: 12px;
+    row-gap: 4px;
+  }
+  footer {
+    padding-block: 12px;
   }
   .rune-demo {
     grid-template-columns: 98px 1fr;
@@ -1492,32 +1652,94 @@ dialog[open] {
   .demo {
     padding: 14px;
   }
-  .lightbox {
-    --class-row: 44px;
-    width: calc(100% - 20px);
-    max-width: none;
-    padding: 10px;
-  }
-  .lightbox[open],.photo-controls {
-    gap: 8px;
-  }
-  /* Grow downwards for the class link so the arrows stay under the user's thumb. */
-  .lightbox:has(#inspect-class:not([hidden])) {
-    inset-block-start: var(--class-row);
-  }
-  #full-photo {
-    max-height: calc(96dvh - 80px - var(--class-row));
-  }
-  #inspect-class {
-    order: 1;
-    height: calc(var(--class-row) - 8px);
-    margin: auto;
-  }
   .dialog-details {
     padding: 20px;
   }
   .hero .secondary .ico {
     width: 15px;
+  }
+}
+
+/* Leave the whole image visible. The optional class link gets its own
+   column so the image and paging buttons stay put while swiping. */
+@media(max-width:650px), (pointer:coarse) and (max-height:500px) {
+  .lightbox[open] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "original inspect close" "image image image" "paging paging paging";
+    width: 100%;
+    max-width: none;
+    max-height: 100dvh;
+    padding: 8px 0;
+    gap: 10px 6px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .lightbox::backdrop {
+    background: #060c0cf2;
+  }
+  #full-photo {
+    grid-area: image;
+    max-height: calc(100dvh - 124px);
+    border-radius: 0;
+  }
+  .lightbox .square {
+    width: 44px;
+    height: 44px;
+    background: #182420;
+  }
+  .lightbox .dialog-close {
+    grid-area: close;
+    margin-right: 12px;
+  }
+  #photo-original,#inspect-class {
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    font-size: 13px;
+    gap: 5px;
+  }
+  #photo-original {
+    grid-area: original;
+    margin-left: 12px;
+  }
+  #inspect-class {
+    grid-area: inspect;
+    justify-self: center;
+  }
+  .photo-controls {
+    grid-area: paging;
+    justify-self: center;
+    margin: 0;
+    gap: 18px;
+  }
+  .photo-controls .square {
+    width: 64px;
+  }
+  #photo-count {
+    font-size: 14px;
+    color: var(--ivory);
+  }
+}
+
+@media(max-width:650px) and (min-width:520px) and (max-height:500px), (pointer:coarse) and (min-width:520px) and (max-height:500px) {
+  .lightbox[open] {
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas: "image image image image" "original inspect paging close";
+    padding: 0 0 6px;
+    gap: 6px 12px;
+  }
+  #full-photo {
+    height: calc(100dvh - 56px);
+    max-height: none;
+  }
+  .photo-controls {
+    gap: 8px;
+  }
+  .photo-controls .square {
+    width: 48px;
   }
 }
 
@@ -1544,8 +1766,8 @@ dialog[open] {
   .kit {
     padding: 7px 9px;
   }
-  .hero-foot {
-    gap: 8px;
+  .scene-controls,#scene-strip {
+    gap: 4px;
   }
   .hero-summary {
     font-size: 15px;
@@ -1556,6 +1778,9 @@ dialog[open] {
   .button {
     font-size: 12px;
     padding: 0 5px;
+  }
+  .filters button {
+    font-size: 12px;
   }
   .rune-demo {
     grid-template-columns: 1fr;
@@ -1592,13 +1817,50 @@ dialog[open] {
 #exhibit-status { color:var(--gold); padding-bottom:10px; }
 @media(prefers-reduced-motion:no-preference) { [data-exhibit]:not([hidden]) { animation:exhibit-in .22s ease-out; } @keyframes exhibit-in { from { opacity:.45; transform:translateY(5px); } to { opacity:1; transform:none; } } }
 @media(max-width:800px) { .story-exhibit { grid-template-columns:1fr; } .story-exhibit .dialog-art { height:clamp(150px,31vw,230px); min-height:0; } }
-@media(max-width:610px) {
-  .guide-toolbar { gap:5px; }
-  .exhibit-select { flex:1; gap:3px; }
-  .exhibit-select a,.close-exhibit { padding:5px; font-size:12px; }
-}
 @media(max-width:425px) {
-  .exhibit-select .ico,.close-exhibit span { display:none; }
-  .close-exhibit { width:38px; }
+  .exhibit-select .ico { display: none; }
+}
+@media(max-width:650px), (pointer:coarse) and (max-height:500px) {
+  .guide-toolbar {
+    gap: 6px;
+    padding-block: 8px;
+    margin-bottom: 12px;
+    background: #151b18;
+  }
+  .exhibit-select {
+    flex: 1;
+    gap: 3px;
+    max-width: 530px;
+  }
+  .exhibit-select a,.close-exhibit {
+    min-height: 44px;
+    font-size: clamp(12px,3.4vw,14px);
+    padding: 5px 3px;
+  }
+  .exhibit-select a {
+    flex: 1 0 auto;
+  }
+  .close-exhibit {
+    width: 44px;
+    flex-shrink: 0;
+  }
+  .close-exhibit span {
+    display: none;
+  }
+  .story-exhibit .dialog-art {
+    height: auto;
+    max-height: 260px;
+  }
+  #move-plate {
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+}
+@media(max-width:650px) and (min-height:550px) {
+  .guide-toolbar {
+    position: sticky;
+    top: 60px;
+    z-index: 3;
+  }
 }
 @media(pointer:coarse) { #guide-workspace canvas { touch-action:pan-y; } }
