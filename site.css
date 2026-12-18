@@ -818,8 +818,23 @@ h2 {
   grid-row: span 2;
 }
 
-/* Fill both rows when a filter returns four or five photos. */
+/* Six tracks allow both three-photo rows and a pair of wide shots. */
 @media(min-width:651px) {
+  .gallery-grid {
+    grid-template-columns: repeat(6,minmax(0,1fr));
+  }
+  .photo-card {
+    grid-column: span 2;
+  }
+  .photo-card:nth-child(6n+1) {
+    grid-column: span 4;
+  }
+  .gallery-grid:has(> :nth-child(7):last-child) .photo-card:nth-child(n+4),
+  .gallery-grid:has(> :nth-child(6n+5):last-child) .photo-card:nth-last-child(-n+2) {
+    grid-column: span 3;
+    grid-row: auto;
+    aspect-ratio: 1.78;
+  }
   .gallery-grid:has(> :last-child:is(:nth-child(4),:nth-child(5))) {
     display: flex;
     flex-wrap: wrap;
@@ -1601,7 +1616,8 @@ dialog[open] {
   .gallery-grid:has(> :nth-child(4):last-child) .photo-card,
   .photo-card:nth-child(3n+1):not(:nth-child(10)),
   .photo-card:nth-child(5):last-child,
-  .photo-card[data-photo="dwarf-gunner"] {
+  .gallery-grid:has(> :nth-child(7):last-child) .photo-card:nth-child(5),
+  .photo-card:is([data-photo="dwarf-gunner"],[data-photo="grapple"],[data-photo="paraglider"]) {
     aspect-ratio: 1.78;
     grid-column: span 2;
     grid-row: auto;

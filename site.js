@@ -198,7 +198,9 @@ const galleries = [
   { file: "dwarf-gunner", type: "Characters", alt: "A Black Dwarf fires a cannon aboard the Explorer. A bright flash and sparks burst from the muzzle." },
   { file: "warrior", viewer: "Warrior", type: "Characters", alt: "A Dwarf Warrior with a copper beard wears blue and silver Royal Guard plate and carries a sword and shield." },
   { file: "squirrel", type: "World", alt: "A red squirrel steps between tufts of grass in the shade of a tree." },
-  { file: "dawn", type: "World", alt: "Morning light falls across the docks and the walls of Highcrest." }
+  { file: "dawn", type: "World", alt: "Morning light falls across the docks and the walls of Highcrest." },
+  { file: "grapple", type: "Adventure", alt: "Tamsin swings on a grappling line high above the fountain and market stalls in Highcrest." },
+  { file: "paraglider", type: "Adventure", alt: "Elara glides beneath a striped canopy beside the Explorer skyship at sunset." }
 ];
 const galleryGrid = byId("gallery-items");
 let visiblePhotos = galleries;
