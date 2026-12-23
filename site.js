@@ -190,8 +190,8 @@ const galleries = [
   { file: "warrens-archive", type: "World", alt: "Candles light an open book and a quill among the shelves of the Archive in the Hollowing Warrens." },
   { file: "sundered-sands", viewer: "Wizard", type: "Characters", alt: "An Elf Wizard in Stormweaver robes stands on a dune as the sun sets beside a pyramid in the Sundered Sands." },
   { file: "market", type: "World", alt: "Lanterns light the stone steps and covered stalls around Highcrest’s fountain at dusk." },
-  { file: "campfire", type: "Adventure", alt: "A copper-bearded Dwarf in Royal Guard plate rests beside the fire with a skyship reflected in the lake." },
-  { file: "skeleton", viewer: "Ranger", type: "Adventure", alt: "An Elf Ranger faces a skeleton on a grassy hillside." },
+  { file: "warrens-cistern", type: "World", alt: "Piranhas break the surface of the pool beneath Gorath's throne room. The water reflects twin staircases and blue lights." },
+  { file: "skeleton", viewer: "Ranger", type: "Adventure", alt: "An Elf Ranger draws her bow as a shield-bearing skeleton raises its sword in the Whispering Highlands." },
   { file: "warrens-spider", type: "Adventure", alt: "An orange-striped Huntsman spider climbs a cave wall beside glowing blue crystals in the Hollowing Warrens." },
   { file: "street", type: "World", alt: "Tamsin, an auburn-haired traveller in a red Lamplighter coat, carries a lantern past the Highcrest fountain at sunset. The clock tower rises above the square." },
   { file: "warrens-throne", type: "Adventure", alt: "Three adventurers approach an empty throne beneath a golden crest in the Hollowing Warrens." },
@@ -200,7 +200,8 @@ const galleries = [
   { file: "squirrel", type: "World", alt: "A red squirrel steps between tufts of grass in the shade of a tree." },
   { file: "dawn", type: "World", alt: "Morning light falls across the docks and the walls of Highcrest." },
   { file: "grapple", type: "Adventure", alt: "Tamsin swings on a grappling line high above the fountain and market stalls in Highcrest." },
-  { file: "paraglider", type: "Adventure", alt: "Elara glides beneath a striped canopy beside the Explorer skyship at sunset." }
+  { file: "paraglider", type: "Adventure", alt: "Elara glides beneath a striped canopy beside the Explorer skyship at sunset." },
+  { file: "warrens-gorath", type: "Adventure", alt: "Gorath swings his hammer, sending a spiral of golden bolts toward an Elf Ranger and a Dwarf Warrior in the Hollowing Warrens." }
 ];
 const galleryGrid = byId("gallery-items");
 let visiblePhotos = galleries;

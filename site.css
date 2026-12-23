@@ -835,6 +835,17 @@ h2 {
     grid-row: auto;
     aspect-ratio: 1.78;
   }
+  /* Keep the final action shots together in All and Adventure. */
+  .gallery-grid:has(> [data-photo="warrens-gorath"]:nth-child(7)) .photo-card:nth-child(-n+4) {
+    grid-column: span 3;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .gallery-grid:has(> [data-photo="warrens-gorath"]:last-child) .photo-card:nth-last-child(-n+3) {
+    grid-column: span 2;
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
   .gallery-grid:has(> :last-child:is(:nth-child(4),:nth-child(5))) {
     display: flex;
     flex-wrap: wrap;
@@ -1603,12 +1614,6 @@ dialog[open] {
   .photo-card {
     aspect-ratio: 1.32;
   }
-  [data-photo="campfire"] img {
-    object-position: 80% center;
-  }
-  [data-photo="skeleton"] img {
-    object-position: 30% center;
-  }
   [data-photo="sundered-sands"] img {
     object-position: 84% center;
   }
@@ -1616,8 +1621,7 @@ dialog[open] {
   .gallery-grid:has(> :nth-child(4):last-child) .photo-card,
   .photo-card:nth-child(3n+1):not(:nth-child(10)),
   .photo-card:nth-child(5):last-child,
-  .gallery-grid:has(> :nth-child(7):last-child) .photo-card:nth-child(5),
-  .photo-card:is([data-photo="dwarf-gunner"],[data-photo="grapple"],[data-photo="paraglider"]) {
+  .photo-card:is([data-photo="skeleton"],[data-photo="warrens-spider"],[data-photo="dwarf-gunner"],[data-photo="grapple"],[data-photo="paraglider"],[data-photo="warrens-gorath"]) {
     aspect-ratio: 1.78;
     grid-column: span 2;
     grid-row: auto;
