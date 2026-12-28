@@ -14,7 +14,7 @@ const travelers = [
 let travelerIndex = 0;
 const scenes = [
   { file: "campfire", name: "By the campfire" },
-  { file: "skyport", name: "Highcrest Skyport", focus: "76%" },
+  { file: "skyport", name: "Highcrest Skyport", focus: "66%" },
   { file: "bear", name: "Bear country", focus: "49%" },
   { file: "sundered-sands", name: "The Sundered Sands", focus: "55%" }
 ];
@@ -185,7 +185,7 @@ addEventListener("resize", queueNavUpdate);
 
 const galleries = [
   { file: "company", type: "Characters", alt: "An Elf Ranger, a Dwarf Warrior and a Human Wizard stand by the Highcrest fountain." },
-  { file: "skyport", type: "World", alt: "The Explorer floats alongside a timber pier outside Highcrest’s stone walls." },
+  { file: "skyport", ship: "Interceptor", type: "World", alt: "Kestrel flies over Highcrest with an ash hull, copper trim and violet chevrons across a white balloon." },
   { file: "bear", type: "Adventure", alt: "A bear towers over a warrior carrying a sword and shield in the Highlands." },
   { file: "warrens-archive", type: "World", alt: "Candles light an open book and a quill among the shelves of the Archive in the Hollowing Warrens." },
   { file: "sundered-sands", viewer: "Wizard", type: "Characters", alt: "An Elf Wizard in Stormweaver robes stands on a dune as the sun sets beside a pyramid in the Sundered Sands." },
@@ -195,12 +195,12 @@ const galleries = [
   { file: "warrens-spider", type: "Adventure", alt: "An orange-striped Huntsman spider climbs a cave wall beside glowing blue crystals in the Hollowing Warrens." },
   { file: "street", type: "World", alt: "Tamsin, an auburn-haired traveller in a red Lamplighter coat, carries a lantern past the Highcrest fountain at sunset. The clock tower rises above the square." },
   { file: "warrens-throne", type: "Adventure", alt: "Three adventurers approach an empty throne beneath a golden crest in the Hollowing Warrens." },
-  { file: "dwarf-gunner", type: "Characters", alt: "A Black Dwarf fires a cannon aboard the Explorer. A bright flash and sparks burst from the muzzle." },
+  { file: "dwarf-gunner", type: "Characters", alt: "Kellan, a Black Dwarf, fires a Trident Repeater from an ebony deck with verdigris fittings. Sparks fly from the three barrels." },
   { file: "warrior", viewer: "Warrior", type: "Characters", alt: "A Dwarf Warrior with a copper beard wears blue and silver Royal Guard plate and carries a sword and shield." },
   { file: "squirrel", type: "World", alt: "A red squirrel steps between tufts of grass in the shade of a tree." },
-  { file: "dawn", type: "World", alt: "Morning light falls across the docks and the walls of Highcrest." },
+  { file: "dawn", ship: "Ironclad", type: "World", alt: "At dawn, the armoured Tempest floats beside the Highcrest pier beneath a balloon marked with blue diamonds." },
   { file: "grapple", type: "Adventure", alt: "Tamsin swings on a grappling line high above the fountain and market stalls in Highcrest." },
-  { file: "paraglider", type: "Adventure", alt: "Elara glides beneath a striped canopy beside the Explorer skyship at sunset." },
+  { file: "paraglider", type: "Adventure", alt: "Elara glides beside a Bandit Corsair above the misty rooftops of Highcrest at sunset." },
   { file: "warrens-gorath", type: "Adventure", alt: "Gorath swings his hammer, sending a spiral of golden bolts toward an Elf Ranger and a Dwarf Warrior in the Hollowing Warrens." }
 ];
 const galleryGrid = byId("gallery-items");
@@ -240,14 +240,22 @@ function showPhoto(index) {
   byId("photo-original").href = byId("full-photo").src;
   byId("full-photo").alt = photo.alt;
   const inspect = byId("inspect-class");
-  inspect.hidden = !photo.viewer;
-  if (photo.viewer) inspect.textContent = "View " + photo.viewer + " in 3D";
+  inspect.hidden = !photo.viewer && !photo.ship;
+  inspect.textContent = photo.viewer ? "View " + photo.viewer + " in 3D" : "Open Shipwright";
   byId("photo-count").textContent = (selectedPhoto + 1) + " / " + visiblePhotos.length;
 }
 byId("inspect-class").addEventListener("click", () => {
-  const name = visiblePhotos[selectedPhoto].viewer;
+  const photo = visiblePhotos[selectedPhoto];
   openers.delete(photoDialog);
   photoDialog.close();
+  if (photo.ship) {
+    // Match the photograph on first visit. Keep any existing draft intact.
+    if (!byId("shipwright").dataset.ready) byId("shipwright").dataset.design = photo.ship;
+    navigateGuide("#shipwright");
+    workspace.scrollIntoView({block:"start", behavior:"instant"});
+    return;
+  }
+  const name = photo.viewer;
   // The viewer reads this on first load. Once mounted, use its existing class controls.
   const stage = byId("character-stage");
   const mounted = byId("classes").dataset.ready;

@@ -1617,6 +1617,12 @@ dialog[open] {
   [data-photo="sundered-sands"] img {
     object-position: 84% center;
   }
+  [data-photo="skyport"] img {
+    object-position: 75% center;
+  }
+  [data-photo="dawn"] img {
+    object-position: 8% center;
+  }
   /* Keep all four character shots wide. In All, give the gunner the wide slot. */
   .gallery-grid:has(> :nth-child(4):last-child) .photo-card,
   .photo-card:nth-child(3n+1):not(:nth-child(10)),

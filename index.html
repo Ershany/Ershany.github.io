@@ -93,7 +93,7 @@
         <div class="section-heading"><h2>Field Guide</h2></div>
         <div id="guide-cards" class="guide-grid">
           <a class="guide-card" data-guide="ship" href="#shipwright">
-            <img src="media/skyport-small.webp" alt="" loading="lazy"><span class="card-shade"></span><strong>Refit your ship</strong><span class="round-arrow"><svg class="ico"><use href="#out"/></svg></span>
+            <img src="media/shipwright/tempest.webp" alt="" loading="lazy"><span class="card-shade"></span><strong>Customize your skyship</strong><span class="round-arrow"><svg class="ico"><use href="#out"/></svg></span>
           </a>
           <a class="guide-card" data-guide="classes" href="#classes">
             <img src="media/market-small.webp" alt="" loading="lazy">
@@ -115,28 +115,62 @@
           </div>
           <p id="exhibit-status" role="status" hidden></p>
           <section id="shipwright" data-exhibit hidden aria-label="The Shipwright"><h3 class="sr-only">The Shipwright</h3>
-<div class="workbench">
-      <section class="drydock" aria-label="Explorer model viewer">
-        <div class="viewport">
-          <div class="ship-caption"><span>Skyship</span><h2>Explorer</h2></div>
-          <img id="ship-poster" src="media/ship-detail.webp" alt="The Explorer, a timber skyship with a cream and crimson balloon.">
-          <canvas id="ship-canvas" tabindex="0" aria-label="3D Explorer. Arrow keys orbit. Plus and minus zoom. Home resets the view." hidden></canvas>
-          <div id="pins"></div>
-        </div>
-        <div class="view-tools"><span id="view-help">Drag to orbit &middot; Scroll or pinch to zoom</span><div id="camera-tools">
-          <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="ship-overview">Whole ship</button>
-        </div></div>
-      </section>
-      <section class="refit" id="refit" aria-labelledby="fit-title">
-        <h2 id="fit-title">Ship fittings</h2>
-        <div id="mounts" role="group" aria-label="Select a mount"></div>
-        <h3 id="slot-label"></h3><div id="choices" role="group" aria-labelledby="slot-label"></div>
-        <p id="part-copy"></p><table id="specs" aria-label="Fitting performance comparison"></table>
-        <button type="button" id="see-fitting" hidden>View fitted part on ship &uarr;</button>
-        <span class="sr-only" role="status" id="announcement"></span>
-      </section>
-    </div>
-</section>
+            <div class="workbench">
+              <section class="drydock" aria-label="Skyship preview">
+                <div class="yard-head">
+                  <label class="ship-name">Ship name
+                    <input id="ship-name" maxlength="24" value="Tempest" autocomplete="off" spellcheck="false">
+                  </label>
+                  <div id="ship-builds" role="group" aria-label="Try a ship design">
+                    <button type="button" data-build="Explorer">Explorer</button>
+                    <button type="button" data-build="Interceptor">Interceptor</button>
+                    <button type="button" data-build="Ironclad">Ironclad</button>
+                  </div>
+                </div>
+                <div class="viewport">
+                  <img id="ship-poster" src="media/shipwright/tempest.webp" alt="Tempest, a custom armoured Explorer with a blue diamond balloon above Highcrest." loading="lazy">
+                  <canvas id="ship-canvas" tabindex="0" aria-label="3D skyship. Arrow keys orbit. Plus and minus zoom. Home resets the view." hidden></canvas>
+                  <div id="pins"></div>
+                </div>
+                <div class="view-tools">
+                  <span id="view-help">Drag to orbit &middot; Scroll or pinch to zoom</span>
+                  <div id="camera-tools">
+                    <button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button>
+                    <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+                    <button type="button" id="ship-overview">Whole ship</button>
+                  </div>
+                </div>
+                <dl id="ship-readings">
+                  <div><dt>Cruise</dt><dd id="ship-speed"></dd></div>
+                  <div><dt>Climb</dt><dd id="ship-climb"></dd></div>
+                  <div><dt>Turn</dt><dd id="ship-turn"></dd></div>
+                  <div><dt>Spare lift</dt><dd id="ship-lift"></dd></div>
+                </dl>
+              </section>
+              <section class="refit" id="refit" aria-labelledby="fit-title">
+                <div class="fit-heading">
+                  <h2 id="fit-title">Ship fittings</h2>
+                  <button type="button" id="reset-ship">Reset</button>
+                </div>
+                <div id="mounts" role="group" aria-label="Customize the ship"></div>
+                <div id="ship-paint"></div>
+                <div id="ship-parts" hidden>
+                  <h3 id="slot-label"></h3>
+                  <div id="choices" role="group" aria-labelledby="slot-label"></div>
+                  <p id="part-copy"></p>
+                  <table id="specs" aria-label="Fitted equipment compared with the stock Explorer"></table>
+                </div>
+                <div class="ship-totals">
+                  <div class="load-line"><span>Mass</span><strong id="ship-mass"></strong></div>
+                  <div class="lift-track"><i id="ship-load"></i></div>
+                  <p id="ship-warning" role="status" hidden></p>
+                  <div class="load-line"><span>Aetherium</span><strong id="ship-energy"></strong></div>
+                </div>
+                <button type="button" id="see-fitting" hidden>View ship &uarr;</button>
+                <span class="sr-only" role="status" id="announcement"></span>
+              </section>
+            </div>
+          </section>
           <section id="classes" data-exhibit hidden aria-label="The classes"><h3 class="sr-only">The classes</h3>
 <div id="class-roster" role="group" aria-label="Choose a class">
     <button data-class="Warrior" aria-pressed="true"><img src="media/classes/Warrior.svg" alt="">Warrior</button>
@@ -186,7 +220,7 @@
           </div>
         </div>
         <div class="gallery-grid" id="gallery-items"></div><p class="sr-only" id="gallery-status" aria-live="polite"></p>
-        <noscript><img class="noscript-photo" src="media/skyport.webp" alt="The skyship moored above Highcrest."></noscript>
+        <noscript><img class="noscript-photo" src="media/skyport.webp" alt="Kestrel flies above the docks at Highcrest."></noscript>
       </div>
     </section>
     <section id="studio" class="studio" aria-labelledby="studio-title">

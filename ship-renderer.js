@@ -1,13 +1,13 @@
 ﻿"use strict";
 
-// The exporter packs a merged rectangle into 14 bytes in the ship's voxel axes.
-// Expand once per mesh. Both broadsides share the same GPU buffers.
-function voxelVertices(encoded, units) {
+// Each merged rectangle ends with an RGB triple or a single paint palette index.
+function voxelVertices(encoded, units, palette) {
+  const stride = palette ? 12 : 14;
   const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
   const data = new DataView(bytes.buffer);
-  const vertices = new Float32Array(bytes.length / 14 * 6 * 9);
+  const vertices = new Float32Array(bytes.length / stride * 6 * 9);
   let write = 0;
-  for (let offset = 0; offset < bytes.length; offset += 14) {
+  for (let offset = 0; offset < bytes.length; offset += stride) {
     const face = bytes[offset + 10];
     const axis = Math.floor(face / 2), u = (axis + 1) % 3, v = (axis + 2) % 3;
     const position = [0, 0, 0], normal = [0, 0, 0];
@@ -15,12 +15,13 @@ function voxelVertices(encoded, units) {
     position[axis] = data.getInt16(offset, true) / units;
     const x = data.getInt16(offset + 2, true), y = data.getInt16(offset + 4, true);
     const w = data.getUint16(offset + 6, true), h = data.getUint16(offset + 8, true);
+    const rgb = palette ? palette[bytes[offset + 11]] : bytes.subarray(offset + 11, offset + 14);
     for (const corner of [0, 1, 2, 0, 2, 3]) {
       position[u] = (x + (corner === 1 || corner === 2 ? w : 0)) / units;
       position[v] = (y + (corner >= 2 ? h : 0)) / units;
       vertices.set(position, write);
       vertices.set(normal, write + 3);
-      for (let i = 0; i < 3; i++) vertices[write + 6 + i] = bytes[offset + 11 + i] / 255;
+      for (let i = 0; i < 3; i++) vertices[write + 6 + i] = rgb[i] / 255;
       write += 9;
     }
   }
@@ -109,11 +110,16 @@ class VoxelViewer {
     this.meshes = {};
     for (const [name, packed] of Object.entries(this.model.geometry)) {
       const data = voxelVertices(packed, this.model.units || 40);
-      const buffer = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      this.meshes[name] = { buffer, count: data.length / 9 };
+      this.upload(name, data);
     }
+  }
+
+  upload(name, data) {
+    const gl = this.gl;
+    const buffer = this.meshes[name]?.buffer || gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    this.meshes[name] = { buffer, count: data.length / 9 };
   }
 
   overviewPose() { return [-1.08, .18, 0, 2.8, 0, 1]; }
@@ -225,26 +231,95 @@ class VoxelViewer {
       gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
     };
     this.drawScene(drawMesh, time);
-    this.onFrame(this.project, eye, width, height);
+    this.onFrame(this.project, eye, width, height, zoom);
     if (moving) this.request();
   }
 }
 
 class ShipRenderer extends VoxelViewer {
-  halfHeight(aspect) { return Math.max(5.85, 7.6 * aspect); }
+  halfHeight(aspect) { return Math.max(6.25, 7.3 * aspect); }
+
+  uploadMeshes() {
+    this.meshes = {};
+    this.finishes = {};
+    const { parts, geometry, units } = this.model;
+    for (const [name, part] of Object.entries(parts)) {
+      if (part.icon) this.upload(name, voxelVertices(geometry[name], units));
+    }
+    this.repaint();
+  }
+
+  // Reuse five buffers for the fitted surfaces. Orbiting and changing weapons
+  // never rebuild colour data. WebGL restoration starts from the current draft.
+  repaint() {
+    const { parts, geometry, units, palette, corePalette, paint } = this.model;
+    const { timber, metal, banner, pattern, armour, rudder, core, balloon } = this.loadout;
+    const shade = (rgb, scale) => rgb.map(c => Math.min(255, Math.round(c * scale)));
+    const layer = (name, mesh, colors) => {
+      const key = mesh + colors.join();
+      if (this.finishes[name] === key) return;
+      this.upload(name, voxelVertices(geometry[mesh], units, colors));
+      this.finishes[name] = key;
+    };
+    const body = palette.slice();
+    if (timber) {
+      const wood = paint.timber[timber];
+      for (let i = 0; i < 4; i++) body[i] = shade(wood, .5 + .25 * i);
+      body[6] = shade(wood, .34);
+    }
+    if (metal) {
+      body[4] = paint.metal[metal];
+      body[5] = shade(body[4], 1.36);
+    }
+    if (banner) {
+      body[8] = paint.banner[banner];
+      body[7] = shade(body[8], .68);
+    }
+    layer("Explorer", "Explorer", body);
+    const hull = body.slice(), plates = parts[armour].id;
+    if (plates) {
+      hull[13] = plates === 1 ? shade(paint.timber[timber], .88) : paint.metal[plates === 2 ? 2 : 4];
+      hull[12] = shade(hull[13], .67);
+    }
+    layer("Hull", plates ? "Plated" : "Hull", hull);
+    const silk = body.slice(), envelope = parts[balloon].id;
+    if (envelope) {
+      silk[9] = envelope === 1 ? [201,233,248] : [191,153,104];
+      silk[10] = shade(silk[9], 1.12);
+      silk[11] = shade(silk[9], .76);
+    }
+    layer("Balloon", "Silk" + pattern, silk);
+    const tail = body.slice(), fin = parts[rudder].id;
+    if (fin) {
+      tail[7] = tail[4];
+      tail[8] = paint.metal[fin === 1 ? 4 : 3];
+    }
+    layer("Tail", "Tail", tail);
+    const glass = corePalette.slice(), cell = parts[core].id;
+    if (cell) {
+      for (let i = 5; i < 10; i++) glass[i] = shade(cell === 1 ? [163,94,249] : [255,156,35], .4 + .21 * (i - 5));
+    }
+    layer("Core", "Core", glass);
+  }
 
   focus(mount) {
-    const point = this.model.mounts[mount];
-    const angles = { port: -1.67, starboard: 1.67, stern: -2.92 };
-    this.goal = [angles[mount], mount === "stern" ? .13 : .22,
-      point[0], point[1] + .32, point[2], .44];
+    const settings = {
+      port: [-.91, .34, .335], starboard: [.91, .34, .335], stern: [-2.92, .13, .44],
+      armour: [-1.15, .09, .81], core: [.2, .43, .4], balloon: [-1.24, .1, .9], rudder: [-2.1, .34, .52]
+    };
+    if (!settings[mount]) return this.overview();
+    const [yaw, pitch, zoom] = settings[mount], [x,y,z] = this.model.mounts[mount];
+    const barrel = mount === "port" || mount === "starboard";
+    this.goal = [yaw, pitch, barrel ? x + Math.sign(x) * .55 : x, y + (mount === "core" ? .72 : .32), z, zoom];
     this.request();
   }
 
   drawScene(drawMesh) {
-    drawMesh("Explorer", [0,0,0], 1);
-    for (const [mount, part] of Object.entries(this.loadout)) {
-      drawMesh(part, this.model.mounts[mount], mount === "port" ? -1 : 1);
+    const { mounts } = this.model;
+    for (const key of ["Explorer", "Hull", "Balloon", "Tail"]) drawMesh(key, [0,0,0]);
+    drawMesh("Core", mounts.core);
+    for (const mount of ["port", "starboard", "stern"]) {
+      drawMesh(this.loadout[mount], mounts[mount], mount === "port" ? -1 : 1);
     }
   }
 }
