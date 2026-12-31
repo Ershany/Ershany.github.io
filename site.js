@@ -352,7 +352,9 @@ async function prepareExhibit(key, section) {
         await Promise.all([loadGuideScript("ship-renderer.js"), loadGuideScript("media/shipwright/explorer.js")]);
         await loadGuideScript("shipwright.js");
       } else {
-        await loadGuideScript("ship-renderer.js");
+        await Promise.all([loadGuideScript("ship-renderer.js"), loadGuideScript("character-mesh.js"), loadGuideScript("media/gear/catalogue.js")]);
+        await Promise.all([loadGuideScript("character-stats.js"), loadGuideScript("character-planner.js"),
+          loadGuideScript("character-library.js"), loadGuideScript("character-portrait.js")]);
         await loadGuideScript("classes.js");
       }
     } catch {
@@ -364,25 +366,31 @@ async function prepareExhibit(key, section) {
   if (openExhibit === key) status.hidden = true;
 }
 function syncGuide(moveFocus = false) {
-  const key = location.hash.slice(1);
+  const hash = location.hash;
+  const shared = hash.startsWith("#classes?build=");
+  const key = shared ? "classes" : hash.slice(1);
   const previous = openExhibit;
   const section = exhibits.get(key);
   // Once the mobile tabs stick, switching exhibits should reveal the new model.
   const scrolledPastTop = previous && section && phone.matches &&
     workspace.getBoundingClientRect().top < document.querySelector(".masthead").offsetHeight;
   openExhibit = section ? key : "";
+  if (byId("character-library").open) byId("character-library").close();
   cards.hidden = !!section;
   workspace.hidden = !section;
   for (const panel of exhibits.values()) panel.hidden = panel !== section;
   let selected;
   for (const link of workspace.querySelectorAll(".exhibit-select a")) {
-    if (section && link.hash === location.hash) { link.setAttribute("aria-current","true"); selected = link; }
+    if (section && link.hash === "#"+key) { link.setAttribute("aria-current","true"); selected = link; }
     else link.removeAttribute("aria-current");
   }
   if (section) {
-    prepareExhibit(key, section);
+    prepareExhibit(key, section).then(() => {
+      if (key === "classes" && location.hash === hash && section.dataset.ready)
+        characterLibrary.visit(shared ? hash.slice("#classes?build=".length) : null);
+    });
     if (moveFocus) selected.focus({preventScroll:true});
-    if (!previous || scrolledPastTop) workspace.scrollIntoView({block:"start",behavior:"instant"});
+    if (!previous || scrolledPastTop || shared) workspace.scrollIntoView({block:"start",behavior:"instant"});
   } else if (previous) {
     if (key === "field-guide" || !key) {
       const opener = cards.querySelector('a[href="#'+previous+'"]');

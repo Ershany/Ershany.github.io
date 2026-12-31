@@ -20,6 +20,14 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="turn-back" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+    <symbol id="gear-eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="stand-still" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="play-idle" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><path d="m3 9 12-6 6 12-12 6Z"/><path stroke-width="3" d="M9 10h0m6 4h0m-3-2h0"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5zM9 9h6m-3-3v6"/></symbol>
+    <symbol id="chain" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 1 1 7 7l-3 3m-3 3-3 3a5 5 0 1 1-7-7l3-3m1 6 8-8"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
@@ -43,7 +51,7 @@
         <img class="studio-wordmark" src="media/tyrannical/Tyrannical_Text.png" width="1381" height="591" alt="Tyrannical Games">
       </a>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#overview" aria-current="location">Overview</a><a href="#highcrest">The world</a><a href="#field-guide">Field Guide</a><a href="#gallery">Gallery</a><a href="#studio">Studio</a>
+        <a href="#overview" aria-current="location">Overview</a><a href="#field-guide">Field Guide</a><a href="#highcrest">The world</a><a href="#gallery">Gallery</a><a href="#studio">Studio</a>
       </nav>
       <div class="header-actions"><a class="kit" href="media/seven-skies-press-kit.zip" download>Press kit <svg class="ico"><use href="#out"/></svg></a><button id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><svg class="ico"><use href="#menu"/></svg></button></div>
     </div>
@@ -56,7 +64,7 @@
         <div class="hero-copy">
           <h1 id="game-title"><img src="media/seven-skies.webp" width="1672" height="941" alt="Seven Skies" fetchpriority="high"></h1>
           <p class="hero-summary">Build your skyship, gather your crew, and chart your own course through a world at war. Explore floating islands, discover bustling cities and forgotten dungeons, and forge alliances with rival factions in this open-world co-op RPG.</p>
-          <div class="hero-actions"><a href="#highcrest" class="button primary">Explore the world <svg class="ico"><use href="#arrow"/></svg></a><a href="#gallery" class="button secondary"><svg class="ico"><use href="#image"/></svg> Screenshots</a></div>
+          <div class="hero-actions"><a href="#field-guide" class="button primary">Try the field guide <svg class="ico"><use href="#arrow"/></svg></a><a href="#gallery" class="button secondary"><svg class="ico"><use href="#image"/></svg> Screenshots</a></div>
         </div>
         <div class="hero-foot">
           <div class="dev-state"><span></span> In development <i></i> PC</div>
@@ -70,45 +78,41 @@
         </div>
       </div>
     </section>
-    <section id="highcrest" class="world section" aria-labelledby="world-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2 id="world-title">Beyond Highcrest</h2>
-        </div>
-        <div class="comparison">
-          <img loading="lazy" src="media/highcrest-night.webp" srcset="media/highcrest-night-small.webp 960w, media/highcrest-night.webp 1920w" sizes="(max-width: 650px) 640px, 88vw" alt="Highcrest’s market square lit by lanterns at night.">
-          <img loading="lazy" class="daylight" src="media/highcrest-day.webp" srcset="media/highcrest-day-small.webp 960w, media/highcrest-day.webp 1920w" sizes="(max-width: 650px) 640px, 88vw" alt="A traveller in a red coat crosses the market square beneath Highcrest’s clock tower by day.">
-          <input type="range" id="daylight" aria-label="Daylight visible in Highcrest" min="0" max="100" value="52">
-          <span class="divider" aria-hidden="true"><span><svg class="ico"><use href="#split"/></svg></span></span>
-        </div>
-        <div class="world-controls">
-          <button data-daylight="100" aria-label="Show full daylight view"><svg class="ico"><use href="#sun"/></svg>Day</button>
-          <button id="compare-help" data-daylight="52">Reset view</button>
-          <button data-daylight="0" aria-label="Show full night view">Night<svg class="ico"><use href="#moon"/></svg></button>
-        </div>
-      </div>
-    </section>
     <section id="field-guide" class="guide section">
       <div class="wrap">
-        <div class="section-heading"><h2>Field Guide</h2></div>
+        <div class="section-heading"><h2><span class="guide-kicker">Interactive</span>Field Guide</h2></div>
         <div id="guide-cards" class="guide-grid">
           <a class="guide-card" data-guide="ship" href="#shipwright">
-            <img src="media/shipwright/tempest.webp" alt="" loading="lazy"><span class="card-shade"></span><strong>Customize your skyship</strong><span class="round-arrow"><svg class="ico"><use href="#out"/></svg></span>
+            <span class="guide-art" aria-hidden="true">
+              <img class="guide-scenery" src="media/highcrest-day-small.webp" alt="" loading="lazy">
+              <img class="guide-ship" src="media/shipwright/Wayfarer.png" alt="" loading="lazy">
+            </span>
+            <strong>Shipwright</strong>
+            <span class="guide-action"><svg class="ico" aria-hidden="true"><use href="#helm"/></svg>Build a skyship<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
           <a class="guide-card" data-guide="classes" href="#classes">
-            <img src="media/market-small.webp" alt="" loading="lazy">
-            <span class="class-seals"><img src="media/classes/Ranger.svg" alt=""><img src="media/classes/Warrior.svg" alt=""><img src="media/classes/Wizard.svg" alt=""></span>
-            <span class="card-shade"></span><strong>Meet the classes</strong><span class="round-arrow"><svg class="ico"><use href="#out"/></svg></span>
+            <span class="guide-art" aria-hidden="true">
+              <img class="guide-scenery" src="media/market-small.webp" alt="" loading="lazy">
+              <img class="guide-ranger" src="media/classes/Ranger.png" alt="" loading="lazy">
+              <img class="guide-mage" src="media/classes/Wizard.png" alt="" loading="lazy">
+              <img class="guide-warrior" src="media/classes/Warrior.png" alt="" loading="lazy">
+            </span>
+            <strong>Character creator</strong>
+            <span class="guide-action"><svg class="ico" aria-hidden="true"><use href="#swords"/></svg>Build your hero<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
           <a class="guide-card" data-guide="rune" href="#voxel-of-power">
-            <img src="media/rune-art.webp" alt="" loading="lazy"><span class="card-shade"></span><strong>Voxel of Power</strong><span class="round-arrow"><svg class="ico"><use href="#out"/></svg></span>
+            <span class="guide-art" aria-hidden="true">
+              <img class="guide-scenery" src="media/rune-art.webp" alt="" loading="lazy">
+            </span>
+            <strong>Voxel of Power</strong>
+            <span class="guide-action"><svg class="ico" aria-hidden="true"><use href="#cube"/></svg>Connect runeplates<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </div>
         <div id="guide-workspace" hidden>
           <div class="guide-toolbar">
             <div class="exhibit-select" role="group" aria-label="Explore the field guide">
               <a href="#shipwright"><svg class="ico" aria-hidden="true"><use href="#helm"/></svg>Shipwright</a>
-              <a href="#classes"><svg class="ico" aria-hidden="true"><use href="#swords"/></svg>Classes</a>
+              <a href="#classes"><svg class="ico" aria-hidden="true"><use href="#swords"/></svg>Character</a>
               <a href="#voxel-of-power"><svg class="ico" aria-hidden="true"><use href="#cube"/></svg>Voxel of Power</a>
             </div>
             <a class="close-exhibit" href="#field-guide" aria-label="Close viewer and return to field guide"><svg class="ico" aria-hidden="true"><use href="#close"/></svg><span>Close</span></a>
@@ -122,7 +126,7 @@
                     <input id="ship-name" maxlength="24" value="Tempest" autocomplete="off" spellcheck="false">
                   </label>
                   <div id="ship-builds" role="group" aria-label="Try a ship design">
-                    <button type="button" data-build="Explorer">Explorer</button>
+                    <button type="button" data-build="Explorer">Stock</button>
                     <button type="button" data-build="Interceptor">Interceptor</button>
                     <button type="button" data-build="Ironclad">Ironclad</button>
                   </div>
@@ -150,8 +154,19 @@
               <section class="refit" id="refit" aria-labelledby="fit-title">
                 <div class="fit-heading">
                   <h2 id="fit-title">Ship fittings</h2>
-                  <button type="button" id="reset-ship">Reset</button>
+                  <button type="button" id="my-ships" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#helm"/></svg>My ships</button>
                 </div>
+                <div id="hull-picker" role="group" aria-label="Choose a hull">
+                  <button type="button" data-hull="Explorer">
+                    <img src="media/shipwright/Explorer.png" alt="" loading="lazy">
+                    <span>Explorer<small>2 guns · 1 propeller</small></span>
+                  </button>
+                  <button type="button" data-hull="Wayfarer">
+                    <img src="media/shipwright/Wayfarer.png" alt="" loading="lazy">
+                    <span>Wayfarer<small>4 guns · 2 propellers</small></span>
+                  </button>
+                </div>
+                <p id="hull-status" role="status" hidden></p>
                 <div id="mounts" role="group" aria-label="Customize the ship"></div>
                 <div id="ship-paint"></div>
                 <div id="ship-parts" hidden>
@@ -161,6 +176,7 @@
                   <table id="specs" aria-label="Fitted equipment compared with the stock Explorer"></table>
                 </div>
                 <div class="ship-totals">
+                  <div class="load-line"><span>Hull endurance</span><strong id="ship-endurance"></strong></div>
                   <div class="load-line"><span>Mass</span><strong id="ship-mass"></strong></div>
                   <div class="lift-track"><i id="ship-load"></i></div>
                   <p id="ship-warning" role="status" hidden></p>
@@ -168,26 +184,154 @@
                 </div>
                 <button type="button" id="see-fitting" hidden>View ship &uarr;</button>
                 <span class="sr-only" role="status" id="announcement"></span>
+                <dialog id="fleet" aria-labelledby="fleet-heading">
+                  <div class="fit-heading"><h2 id="fleet-heading">My ships</h2>
+                    <button type="button" id="close-fleet" aria-label="Close my ships"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+                  </div>
+                  <p>Designs are saved in this browser only.</p>
+                  <div id="draft-card">
+                    <strong id="draft-name"></strong>
+                    <div id="fleet-actions">
+                      <button type="button" id="update-ship">Save changes</button>
+                      <button type="button" id="save-ship">Save new ship</button>
+                    </div>
+                  </div>
+                  <p id="fleet-status" role="status"></p>
+                  <div id="saved-ships"></div>
+                </dialog>
               </section>
             </div>
           </section>
-          <section id="classes" data-exhibit hidden aria-label="The classes"><h3 class="sr-only">The classes</h3>
-<div id="class-roster" role="group" aria-label="Choose a class">
-    <button data-class="Warrior" aria-pressed="true"><img src="media/classes/Warrior.svg" alt="">Warrior</button>
-    <button data-class="Ranger" aria-pressed="false"><img src="media/classes/Ranger.svg" alt="">Ranger</button>
-    <button data-class="Wizard" aria-pressed="false"><img src="media/classes/Wizard.svg" alt="">Wizard</button>
-  </div>
-  <section id="character-stage" data-active="Warrior" aria-labelledby="class-name">
-    <div class="class-view"><canvas id="figure" tabindex="0" hidden aria-label="3D character. Drag or use arrow keys to orbit, plus and minus to zoom, Home to reset."></canvas>
-      <img id="portrait" src="media/classes/Warrior.png" alt="Dwarf Warrior in Royal Guard plate">
-      <div class="figure-tools" hidden><span>Drag to rotate</span><button id="less" aria-label="Zoom out">&minus;</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="motion">Pause idle</button></div>
-    </div>
-    <div class="class-info" aria-live="polite"><img id="class-crest" src="media/classes/Warrior.svg" alt="">
-      <h2 id="class-name">Warrior</h2><p id="class-desc">Meet danger at close quarters. Catch a blow on your shield, then step in with steel.</p>
-      <h3>Showcase loadout</h3><dl><dt>Race</dt><dd id="race">Dwarf</dd><dt>Armour</dt><dd id="armour">Royal Guard</dd><dt>Arms</dt><dd id="arms">Royal Guard Sword &amp; Shield</dd></dl>
-    </div>
-  </section>
-</section>
+          <section id="classes" data-exhibit hidden aria-label="Character creator">
+            <div class="character-bar">
+              <div id="class-roster" role="group" aria-label="Choose a class">
+                <button data-class="Warrior" aria-pressed="true"><img src="media/classes/Warrior.svg" alt="">Warrior</button>
+                <button data-class="Ranger" aria-pressed="false"><img src="media/classes/Ranger.svg" alt="">Ranger</button>
+                <button data-class="Wizard" aria-pressed="false"><img src="media/classes/Wizard.svg" alt="">Wizard</button>
+              </div>
+              <button id="my-characters" aria-haspopup="dialog" aria-label="Save and share characters" title="Save, load or share a character" disabled>
+                <svg class="ico" aria-hidden="true"><use href="#bookmark"/></svg>Save<span> &amp; share</span>
+              </button>
+            </div>
+            <p id="character-notice" role="status"></p>
+            <dialog id="character-library" aria-labelledby="library-title">
+              <header>
+                <h2 id="library-title">My characters</h2>
+                <button id="close-library" aria-label="Close my characters" autofocus><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+              </header>
+              <div class="character-draft">
+                <canvas id="draft-portrait" width="240" height="300" aria-hidden="true"></canvas>
+                <div>
+                  <label for="character-name">Character name</label>
+                  <input id="character-name" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Name your hero">
+                  <div id="draft-details"></div>
+                </div>
+              </div>
+              <div class="character-actions">
+                <button id="save-character">Save character</button>
+                <button id="copy-character" hidden>Save a copy</button>
+              </div>
+              <div class="character-actions">
+                <button id="share-character"><svg class="ico" aria-hidden="true"><use href="#chain"/></svg>Copy link</button>
+                <button id="download-character" title="Download a 2048 × 2560 PNG"><svg class="ico" aria-hidden="true"><use href="#download"/></svg>Portrait<span> PNG</span></button>
+              </div>
+              <p id="library-status" role="status"></p>
+              <input id="character-link" aria-label="Copy this character link" readonly hidden>
+              <h3>Saved in this browser</h3>
+              <div id="saved-characters"></div>
+            </dialog>
+            <section id="character-stage" data-active="Warrior" aria-labelledby="class-name">
+              <div class="class-view">
+                <div class="class-heading">
+                  <img id="class-crest" src="media/classes/Warrior.svg" alt="">
+                  <div><h2 id="class-name">Warrior</h2><span id="armour">Royal Guard</span></div>
+                </div>
+                <button id="headgear" aria-pressed="true" hidden><svg class="ico" aria-hidden="true"><use href="#gear-eye"/></svg><span>Collar</span></button>
+                <canvas id="figure" tabindex="0" hidden aria-label="3D character. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset."></canvas>
+                <img id="portrait" src="media/classes/Warrior.png" alt="Dwarf Warrior in Royal Guard plate">
+                <div class="figure-tools" hidden>
+                  <button id="frame-face" aria-pressed="false" title="Switch between face and full body"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg><span>Face</span></button>
+                  <button id="less" aria-label="Zoom out" title="Zoom out">&minus;</button>
+                  <button id="more" aria-label="Zoom in" title="Zoom in">+</button>
+                  <button id="reset" aria-label="Reset view" title="Reset view"><svg class="ico" aria-hidden="true"><use href="#turn-back"/></svg></button>
+                  <button id="motion" aria-label="Pause idle" title="Pause idle"><svg class="ico" aria-hidden="true"><use href="#stand-still"/></svg></button>
+                </div>
+                <p id="figure-status" role="status" hidden></p>
+              </div>
+              <section id="stat-sheet" hidden aria-labelledby="sheet-title">
+                <div class="sheet-heading">
+                  <h3 id="sheet-title">Detailed stats</h3>
+                  <span id="sheet-character"></span>
+                </div>
+                <div id="stat-groups"></div>
+                <p class="build-note">Equipped gear only. Your backpack is empty and no food, buffs or runeplates are active.</p>
+              </section>
+              <div class="look-editor" hidden>
+                <div id="creator-modes" role="group" aria-label="Character builder">
+                  <button data-mode="appearance" aria-pressed="true">Appearance</button>
+                  <button data-mode="equipment" aria-pressed="false">Equipment</button>
+                  <button data-mode="attributes" aria-pressed="false">Attributes</button>
+                </div>
+                <div id="equipment-pane" hidden>
+                  <div class="look-title">
+                    <h3>Equipment</h3>
+                    <button id="reset-gear" title="Restore class equipment"><svg class="ico" aria-hidden="true"><use href="#turn-back"/></svg>Reset gear</button>
+                  </div>
+                  <div id="gear-slots"></div>
+                  <div class="gear-summary">
+                    <div><span>Weapon damage</span><strong data-stat="damage"></strong></div>
+                    <div><span>Armour</span><strong data-stat="armour"></strong></div>
+                    <div><span>Health</span><strong data-stat="health"></strong></div>
+                    <div><span>Mana</span><strong data-stat="mana"></strong></div>
+                  </div>
+                  <button id="gear-sheet" aria-pressed="false">Detailed stats</button>
+                </div>
+                <div id="attribute-pane" hidden>
+                  <div class="look-title">
+                    <h3>Attributes</h3>
+                    <span id="points-left" role="status"></span>
+                  </div>
+                  <div class="build-level">
+                    <label for="build-level">Level</label>
+                    <input id="build-level" type="range" min="1" value="1">
+                    <input id="level-number" type="number" min="1" value="1" inputmode="numeric" aria-label="Character level">
+                  </div>
+                  <div class="point-columns"><span>Attribute</span><span>Gear</span><span>Assigned</span><span>Total</span></div>
+                  <div id="point-rows"></div>
+                  <div class="point-actions">
+                    <button id="suggest-points">Suggested build</button>
+                    <button id="clear-points">Clear points</button>
+                  </div>
+                  <div id="point-feedback" role="status"></div>
+                </div>
+                <div id="appearance-pane">
+                  <div class="look-title">
+                    <h3>Appearance</h3>
+                    <button id="shuffle-look" title="Randomize appearance" aria-label="Randomize appearance"><svg class="ico" aria-hidden="true"><use href="#dice"/></svg><span>Randomize</span></button>
+                    <button id="reset-look" title="Restore this class’s original character" aria-label="Reset appearance"><svg class="ico" aria-hidden="true"><use href="#turn-back"/></svg></button>
+                  </div>
+                  <div id="race-options" role="group" aria-label="Choose a race">
+                    <button data-race="Human" aria-pressed="false"><img src="media/classes/Human.png" alt="" loading="lazy">Human</button>
+                    <button data-race="Dwarf" aria-pressed="true"><img src="media/classes/Dwarf.png" alt="" loading="lazy">Dwarf</button>
+                    <button data-race="Elf" aria-pressed="false"><img src="media/classes/Elf.png" alt="" loading="lazy">Elf</button>
+                  </div>
+                  <div id="look-sections" role="group" aria-label="Appearance options">
+                    <button data-look="Face" aria-pressed="true">Face</button>
+                    <button data-look="Hair" aria-pressed="false">Hair</button>
+                    <button data-look="Eyes" aria-pressed="false">Eyes</button>
+                    <button data-look="Details" aria-pressed="false">Details</button>
+                  </div>
+                  <div id="look-fields"></div>
+                  <span class="sr-only" id="look-change" role="status"></span>
+                </div>
+              </div>
+              <div class="class-info">
+                <h3 id="arms">Royal Guard Sword &amp; Shield</h3>
+                <p id="class-desc">Meet danger at close quarters. Catch a blow on your shield, then step in with steel.</p>
+                <button id="retry-look" hidden>Retry 3D preview</button>
+              </div>
+            </section>
+          </section>
           <section id="voxel-of-power" class="story-exhibit" data-exhibit hidden aria-labelledby="voxel-title">
             <img class="dialog-art" src="media/runes.webp" loading="lazy" alt="Connected runeplates on one face of the Voxel.">
             <div class="dialog-details">
@@ -206,6 +350,24 @@
           <a class="guide-return" href="#field-guide">&larr; Back to field guide</a>
         </div>
         <noscript>Enable JavaScript to use the interactive field guide.</noscript>
+      </div>
+    </section>
+    <section id="highcrest" class="world section" aria-labelledby="world-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="world-title">Beyond Highcrest</h2>
+        </div>
+        <div class="comparison">
+          <img loading="lazy" src="media/highcrest-night.webp" srcset="media/highcrest-night-small.webp 960w, media/highcrest-night.webp 1920w" sizes="(max-width: 650px) 640px, 88vw" alt="Highcrest’s market square lit by lanterns at night.">
+          <img loading="lazy" class="daylight" src="media/highcrest-day.webp" srcset="media/highcrest-day-small.webp 960w, media/highcrest-day.webp 1920w" sizes="(max-width: 650px) 640px, 88vw" alt="A traveller in a red coat crosses the market square beneath Highcrest’s clock tower by day.">
+          <input type="range" id="daylight" aria-label="Daylight visible in Highcrest" min="0" max="100" value="52">
+          <span class="divider" aria-hidden="true"><span><svg class="ico"><use href="#split"/></svg></span></span>
+        </div>
+        <div class="world-controls">
+          <button data-daylight="100" aria-label="Show full daylight view"><svg class="ico"><use href="#sun"/></svg>Day</button>
+          <button id="compare-help" data-daylight="52">Reset view</button>
+          <button data-daylight="0" aria-label="Show full night view">Night<svg class="ico"><use href="#moon"/></svg></button>
+        </div>
       </div>
     </section>
     <section id="gallery" class="gallery section">

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- Saddle leather pack and side pockets -->
+  <path fill="#191421" d="M11 34 18 24H78L85 34V48L93 52V79L83 86H76L70 93H26L20 86H13L3 79V52L11 48Z"/>
+  <path fill="#a64e27" d="M6 54 18 49V83H14L6 77ZM90 54 78 49V83H82L90 77Z"/>
+  <path fill="#ffb34a" d="M6 54 17 51V62H6ZM90 54 79 51V62H90Z"/>
+  <path fill="#ffe497" d="M6 54 17 51V55L6 59ZM79 51 90 54V58L79 55Z"/>
+  <path fill="#56242a" d="M14 36 23 26H73L82 36 78 79 68 90H28L18 79Z"/>
+  <path fill="#c46529" d="M19 39H77L74 77 66 86H30L22 77Z"/>
+  <path fill="#f59a39" d="M20 48H34V78L29 84 22 77ZM36 66H60V82H36Z"/>
+  <path fill="#763126" d="M29 49H37V84H29ZM59 49H67V84H59Z"/>
+  <path fill="#ffd274" d="M29 72H37V78H29ZM59 72H67V78H59ZM22 77 31 84H65L74 77 68 87H28Z"/>
+  <!-- Folded flap with a brass edge and enamel clasp -->
+  <path fill="#61232a" d="M15 31H81L78 54 48 72 18 54Z"/>
+  <path fill="#ffc45f" d="M15 30H81L77 51 48 67 19 51Z"/>
+  <path fill="#d76527" d="M15 30H81L76 46 48 61 20 46Z"/>
+  <path fill="#ffab44" d="M15 30H81L74 36 29 50 20 46Z"/>
+  <path fill="#fff1ad" d="M19 46 44 59 43 64 19 51Z"/>
+  <path fill="#632728" d="M33 53 48 38 63 53 48 70Z"/>
+  <path fill="#ffda73" d="M36 53 48 41 60 53 48 66Z"/>
+  <path fill="#fffada" d="M36 53 48 41V53Z"/>
+  <path fill="#09626d" d="M41 53 48 46 55 53 48 61Z"/>
+  <path fill="#7effe4" d="M41 53 48 46 55 53 48 51 45 56Z"/>
+  <!-- Rolled blanket strapped across the top -->
+  <path fill="#191421" d="M5 15 14 6H23V3H36V6H60V3H73V6H82L91 15V25L83 34H13L5 25Z"/>
+  <path fill="#106074" d="M8 16 15 9H81L88 16V24L81 31H15L8 24Z"/>
+  <path fill="#26b6b5" d="M8 16 15 9H81L75 16V24H8Z"/>
+  <path fill="#a0ffe1" d="M8 16 15 9H81L76 14H18L8 21Z"/>
+  <path fill="#58e0ce" d="M74 16 80 10 87 16V23L81 29 76 25V19L80 15 84 19 81 22 80 19 79 23 82 25 85 22V17L80 13Z"/>
+  <path fill="#793522" d="M23 7H36V34H23ZM60 7H73V34H60Z"/>
+  <path fill="#ffbd54" d="M25 6H34V27H25ZM62 6H71V27H62Z"/>
+  <path fill="#fff3b8" d="M25 6H34V12L25 18ZM62 6H71V12L62 18Z"/>
+</svg>

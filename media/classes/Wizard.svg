@@ -1,17 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-<path d="M48 3 76 13 89 29 86 60 74 78 48 92 22 78 10 60 7 29 20 13Z" fill="#232537"/>
-<path d="M48 6 75 16 85 30 82 59 71 75 48 88 25 75 14 59 11 30 22 16Z" fill="#3e355a" stroke="#8e7fa6" stroke-width="1.5"/>
-<path d="M48 10 72 19M14 31l3 26M27 74l21 11 20-11" fill="none" stroke="#d9be8e" stroke-width="1.5"/>
-<path d="M48 12 73 22 77 34 73 58 64 70 48 79 32 70 22 57 18 34 24 23Z" fill="#232537"/>
-<path d="M26 58Q46 74 72 53Q65 70 48 73Q34 73 26 64z" fill="#b09771"/>
-<path d="M27 57Q45 70 69 55Q58 68 44 68Q33 67 27 63Z" fill="#f1d7a1"/>
-<path d="M46 73l5-3 1 9-4 4-3-4z" fill="#ceb382"/>
-<path d="M46 17l12 15-4 19-9 12-10-16 1-16z" fill="#836cba" stroke="#322e48" stroke-width="2"/>
-<path d="M46 17l1 21-11-7z" fill="#fcf0da"/>
-<path d="M46 17l12 15-11 6z" fill="#dbcdff"/>
-<path d="M47 38l11-6-4 19-9 12z" fill="#987cdb"/>
-<path d="M36 31l11 7-2 25-10-16z" fill="#b8a4e3"/>
-<path d="M36 31l11 7 11-6M47 38l-2 24" fill="none" stroke="#e4d6f8" stroke-width="1.2"/>
-<path d="M68 22l1.8 5.7L75 30l-5.2 1.8L68 38l-1.7-6.2L61 30l5.3-2.3zM24 37l1.3 4.2L29 43l-3.7 1.5L24 49l-1.2-4.5L19 43l3.8-1.8z" fill="#eedcb9"/>
-<circle cx="65" cy="45" r="1.7" fill="#c7b2ed"/><circle cx="33" cy="22" r="1.5" fill="#e8deb8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Stepped brass escutcheon -->
+  <path fill="#110f17" d="M64 1 97 13H117V43L113 50V72L101 94 64 126 27 94 15 72V50L11 43V13H31Z"/>
+  <path fill="#85502d" d="M64 5 96 16H114V42L110 49V71L98 92 64 122 30 92 18 71V49L14 42V16H32Z"/>
+  <path fill="#e6a652" d="M64 5 96 16H114V42L110 49V70L102 81 64 117 26 81 18 71V49L14 42V16H32Z"/>
+  <path fill="#ffe4a1" d="M64 5 96 16H114L108 22H94L64 12 34 22H20V41L14 42V16H32Z"/>
+  <path fill="#b36b35" d="M64 5V12L94 22H108L114 16V42L108 39V23H94Z"/>
+  <path fill="#fff1bd" d="M18 49 25 52V70L33 87 24 75 18 71ZM64 117 99 81 91 92Z"/>
+  <path fill="#24173e" d="M64 11 95 21H109V41L105 48V70L94 89 64 114 34 89 23 70V48L19 41V21H33Z"/>
+  <path fill="#8650b9" d="M64 15 94 25H105V40L101 47V69L91 86 64 109 37 86 27 69V47L23 40V25H34Z"/>
+  <path fill="#462574" d="M64 17 94 27H103V39L99 46V68L89 85 64 106 39 85 29 68V46L25 39V27H34Z"/>
+  <path fill="#623599" d="M64 17V106L39 85 29 68V46L25 39V27H34Z"/>
+  <path fill="#2b1d52" d="M29 54 64 75 99 54V68L89 85 64 106 39 85 29 68Z"/>
+  <path fill="#462574" d="M34 68 64 86 94 68 87 80 64 99 41 80Z"/>
+  <path fill="#8650b9" d="M30 32H41L54 55ZM98 32H87L74 55Z"/>
+  <path fill="#69391e" d="M12 14H33L21 25 13 23ZM116 14H95L107 25 115 23Z"/>
+  <path fill="#f9c574" d="M12 14H33L27 20 13 23ZM116 14H95L101 20 115 23Z"/>
+  <path fill="#fff3c5" d="M12 14H33L29 17H16L13 23ZM116 14H95L99 17H112L115 23Z"/>
+  <path fill="#573322" d="M54 12 64 3 74 12 64 21Z"/>
+  <path fill="#ffdc85" d="M54 10 64 2 74 10 64 18Z"/>
+  <path fill="#9a53e8" d="M58 10 64 5 70 10 64 15Z"/>
+  <path fill="#eed3ff" d="M58 10 64 5 66 9 64 10Z"/>
+  <path fill="#fff0b4" d="M52 104 64 110 76 104 64 115Z"/>
+  <!-- Suspended prism over a crescent -->
+  <path fill="#281638" d="M64 18 84 44 79 64 64 81 49 64 44 44Z"/>
+  <path fill="#f9e5ff" d="M64 20 81 44 77 62 64 77 51 62 47 44Z"/>
+  <path fill="#a48cff" d="M64 24 79 44 75 61 64 74 53 61 49 44Z"/>
+  <path fill="#fefbff" d="M64 21 65 48 48 44Z"/>
+  <path fill="#bdedff" d="M64 21 80 44 65 48Z"/>
+  <path fill="#7356ef" d="M64 74 65 48 79 44 75 61Z"/>
+  <path fill="#7142b6" d="M64 74 70 57 75 61Z"/>
+  <path fill="#ecbaff" d="M49 44 59 54 64 74 53 61Z"/>
+  <path fill="#eadcff" d="M64 24 70 44 64 49 58 44Z"/>
+  <path fill="#fffdf5" d="M64 28 67 43 76 45 67 48 64 63 61 48 52 45 61 43Z"/>
+  <path fill="#211636" d="M31 54Q64 98 97 54 95 80 72 87L64 102 56 87Q33 80 31 54Z"/>
+  <path fill="#c07732" d="M32 52Q64 101 96 52 91 79 70 85L64 99 58 85Q37 79 32 52Z"/>
+  <path fill="#ffe59a" d="M32 52Q64 101 96 52 83 84 64 81 45 84 32 52Z"/>
+  <path fill="#fff3bb" d="M64 74 72 83 64 97 56 83Z"/>
+  <path fill="#ac642f" d="M64 97V83L72 83Z"/>
+  <path fill="#6933a6" d="M64 78 68 83 64 89 60 83Z"/>
+  <path fill="#fff4bc" d="M37 34 39 43 46 46 39 48 37 57 35 48 28 46 35 43ZM91 34 93 43 100 46 93 48 91 57 89 48 82 46 89 43Z"/>
+  <path fill="#ffddfe" d="M49 24 52 29 49 34 46 29ZM79 24 82 29 79 34 76 29Z"/>
 </svg>

@@ -681,92 +681,95 @@ h2 {
   border: 1px solid #81826b70;
 }
 
-.guide-card {
-  aspect-ratio: 1.58;
-  isolation: isolate;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  color: var(--ivory);
+.guide-kicker {
+  display: block;
+  font: 600 12px/1.3 var(--sans);
+  letter-spacing: .22em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 7px;
 }
 
-.guide-card>img,.card-shade {
-  z-index: -2;
+.guide-card {
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: clamp(140px,16vw,280px) auto auto;
+  background: #101b19;
+  border-color: #837450;
+  box-shadow: 0 8px 20px #060f0c45;
+}
+
+.guide-art,.guide-art img {
+  position: absolute;
+  pointer-events: none;
+}
+
+.guide-art {
+  inset: 0 0 auto;
+  height: calc(100% - 56px);
+  z-index: -1;
+  overflow: hidden;
+}
+
+.guide-art::after {
+  content: "";
   position: absolute;
   inset: 0;
+  background: linear-gradient(0deg,#101b19 0%,#101b19ec 9%,transparent 42%);
+}
+
+.guide-scenery {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.class-seals {
-  position: absolute;
-  inset: 0 0 24%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  filter: drop-shadow(0 6px 10px #0c0809ba);
+[data-guide=ship] .guide-scenery,[data-guide=classes] .guide-scenery {
+  filter: blur(2px) saturate(.9);
+  transform: scale(1.08);
 }
 
-.class-seals img {
-  width: 24%;
-  max-height: 75%;
-}
-
-.class-seals img:first-child {
-  rotate: -10deg;
-}
-
-.class-seals img:nth-child(2) {
-  width: 29%;
-  margin-inline: -3%;
-  z-index: 1;
-}
-
-.class-seals img:last-child {
-  rotate: 10deg;
-}
-
-.guide-card>img,.class-seals,.photo-card img {
-  transition: transform .55s ease,filter .4s;
-}
-
-.guide-card:hover,.photo-card:hover {
-  border-color: #bba271;
-}
-
-.guide-card:hover>img,.guide-card:hover .class-seals,.photo-card:hover img {
-  transform: scale(1.04);
-}
-
-.card-shade {
-  z-index: -1;
-  background: linear-gradient(0deg,#0b1312ed,transparent 56%);
-}
+[data-guide=ship] .guide-scenery { object-position: center top; }
+[data-guide=classes] .guide-scenery { opacity: .78; }
+.guide-art img:not(.guide-scenery) { filter: drop-shadow(0 5px 12px #0b080780); max-width: none; }
+.guide-ship { width: 91%; left: 4%; top: 0; height: 85%; object-fit: contain; }
+.guide-ranger { width: 94%; left: -26%; top: 5%; }
+.guide-mage { width: 100%; right: -28%; top: -15%; }
+.guide-warrior { width: 85%; left: -4%; top: 0; }
 
 .guide-card strong {
-  padding: 24px 8px 22px 23px;
-  line-height: 1.18;
-  font-size: clamp(24px,2.05vw,37px);
-  letter-spacing: -.035em;
+  grid-row: 2;
+  font-size: clamp(23px,2.3vw,38px);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 2px 8px #000;
 }
 
-.round-arrow {
-  margin: 0 18px 24px 4px;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid #d4c59b66;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: #12201d5c;
+.guide-action {
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  margin: 14px clamp(12px,1.6vw,28px) 20px;
+  background: linear-gradient(#f8d597,#dfb474);
+  border: 1px solid #ffda93;
+  box-shadow: inset 0 0 0 2px #dfb474, inset 0 0 0 3px #8c652d70;
+  border-radius: 3px;
+  color: #20241c;
+  font-size: clamp(14px,1.15vw,17px);
+  font-weight: 600;
 }
 
-.round-arrow .ico {
-  width: 15px;
-  height: 15px;
-}
+.guide-action .ico { width: 19px; height: 19px; }
+.guide-action .ico:last-child { margin-left: 4px; }
+.guide-art,.guide-action .ico,.photo-card img { transition: transform .4s ease; }
+.guide-card:is(:hover,:focus-visible),.photo-card:hover { border-color: #edc580; }
+.guide-card:is(:hover,:focus-visible) .guide-art,.photo-card:hover img { transform: scale(1.045); }
+.guide-card:is(:hover,:focus-visible) .guide-action { background: #ffdfa2; }
+.guide-card:is(:hover,:focus-visible) .guide-action .ico:last-child { transform: translateX(5px); }
 
 .gallery {
   background: #101715;
@@ -1263,17 +1266,8 @@ dialog[open] {
   .hero-shade {
     background: linear-gradient(90deg,#0a181ad9,rgba(9,17,16,.53) 47%,transparent 82%),linear-gradient(0deg,#0c1413ed,transparent 39%);
   }
-  .guide-card strong {
-    padding: 16px 4px 16px 13px;
-  }
-  .round-arrow {
-    margin: 0 10px 18px 2px;
-    width: 25px;
-    height: 25px;
-  }
-  .guide-card {
-    aspect-ratio: 1.18;
-  }
+  .guide-action { gap: 4px; margin: 12px 8px; }
+  .guide-action .ico:first-child { display: none; }
   .dev-state {
     font-size: 8px;
     gap: 6px;
@@ -1595,18 +1589,16 @@ dialog[open] {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .guide-card {
-    aspect-ratio: 1.98;
-  }
-  .guide-card strong {
-    padding: 20px;
-    font-size: 28px;
-  }
-  .round-arrow {
-    width: 30px;
-    height: 30px;
-    margin: 0 18px 20px 0;
-  }
+  .guide-card { grid-template-rows: clamp(96px,30vw,146px) auto auto; }
+  .guide-card strong { font-size: 26px; }
+  .guide-art { height: calc(100% - 40px); }
+  .guide-art::after { background: linear-gradient(0deg,#101b19 1%,#101b19d9 22%,transparent 60%); }
+  .guide-action { margin: 6px 14px 12px; gap: 8px; }
+  .guide-action .ico:first-child { display: block; }
+  .guide-ship { height: 76%; }
+  .guide-ranger { top: 0; width: 78%; left: -15%; }
+  .guide-warrior { width: 68%; left: 6%; top: -4%; }
+  .guide-mage { top: -28%; width: 85%; right: -20%; }
   .gallery-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 10px;
@@ -1767,6 +1759,23 @@ dialog[open] {
   .photo-controls .square {
     width: 48px;
   }
+}
+
+/* On wider phones the full-width art would crop faces behind the title. */
+@media (min-width: 480px) and (max-width: 650px) {
+  .guide-card {
+    grid-template-columns: 46% 1fr;
+    grid-template-rows: 1fr 1.2fr;
+    min-height: 29vw;
+  }
+  .guide-art { height: 100%; width: 48%; }
+  .guide-art::after { background: linear-gradient(270deg,#101b19,transparent 15%); }
+  .guide-ship { height: 95%; left: 0; }
+  .guide-ranger { width: 93%; left: -25%; top: 7%; }
+  .guide-warrior { width: 85%; left: -6%; top: 3%; }
+  .guide-mage { width: 98%; right: -24%; top: -22%; }
+  .guide-card strong { grid-area: 1 / 2; align-self: end; font-size: clamp(22px,4.4vw,28px); }
+  .guide-action { grid-area: 2 / 2; align-self: start; margin-top: 12px; }
 }
 
 @media(max-width:360px) {

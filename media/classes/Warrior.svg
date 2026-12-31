@@ -1,15 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-<path d="M48 3 76 13 89 29 86 60 74 78 48 92 22 78 10 60 7 29 20 13Z" fill="#221f27"/>
-<path d="M48 6 75 16 85 30 82 59 71 75 48 88 25 75 14 59 11 30 22 16Z" fill="#492f33" stroke="#a86c58" stroke-width="1.5"/>
-<path d="M48 10 72 19M14 31l3 26M27 74l21 11 20-11" fill="none" stroke="#e0ac77" stroke-width="1.5"/>
-<path d="M48 12 73 22 77 34 73 58 64 70 48 79 32 70 22 57 18 34 24 23Z" fill="#221f27"/>
-<path d="M24 35L46 27l23 7-2 19c-2 12-11 20-21 25-10-5-18-12-20-24z" fill="#7b4541" stroke="#e6b985" stroke-width="2.2"/>
-<path d="M29 38l15-5v36c-9-6-13-12-14-19z" fill="#b55b50"/>
-<path d="M47 34l16 4-2 14c-2 8-7 14-14 18z" fill="#483039"/>
-<path d="M21 43l4 2 2 14-6-6-6-13zM75 40l5-3-7 15-5 6 2-13z" fill="#c69364"/>
-<path d="M42 56l6 3 19-32 2-11-8 7z" fill="#f8ecd0" stroke="#422d30" stroke-width="2"/>
-<path d="M45 55l3 2 17-30 3-8z" fill="#a4bcc0"/>
-<path d="M36 50l17 9 2 6-9-4-6-3-7-3z" fill="#deb374" stroke="#493139" stroke-width="1.6"/>
-<path d="M40 58l6 3-6 12-6-3z" fill="#aa7956" stroke="#483039" stroke-width="1.5"/>
-<path d="M32 68l9 4-1 4-4 1-6-4z" fill="#f3cd8c"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Stepped brass escutcheon -->
+  <path fill="#110f17" d="M64 1 97 13H117V43L113 50V72L101 94 64 126 27 94 15 72V50L11 43V13H31Z"/>
+  <path fill="#85502d" d="M64 5 96 16H114V42L110 49V71L98 92 64 122 30 92 18 71V49L14 42V16H32Z"/>
+  <path fill="#e6a652" d="M64 5 96 16H114V42L110 49V70L102 81 64 117 26 81 18 71V49L14 42V16H32Z"/>
+  <path fill="#ffe4a1" d="M64 5 96 16H114L108 22H94L64 12 34 22H20V41L14 42V16H32Z"/>
+  <path fill="#b36b35" d="M64 5V12L94 22H108L114 16V42L108 39V23H94Z"/>
+  <path fill="#fff1bd" d="M18 49 25 52V70L33 87 24 75 18 71ZM64 117 99 81 91 92Z"/>
+  <path fill="#321b22" d="M64 11 95 21H109V41L105 48V70L94 89 64 114 34 89 23 70V48L19 41V21H33Z"/>
+  <path fill="#e06137" d="M64 15 94 25H105V40L101 47V69L91 86 64 109 37 86 27 69V47L23 40V25H34Z"/>
+  <path fill="#812335" d="M64 17 94 27H103V39L99 46V68L89 85 64 106 39 85 29 68V46L25 39V27H34Z"/>
+  <path fill="#b43a34" d="M64 17V106L39 85 29 68V46L25 39V27H34Z"/>
+  <path fill="#50192a" d="M29 54 64 75 99 54V68L89 85 64 106 39 85 29 68Z"/>
+  <path fill="#812335" d="M34 68 64 86 94 68 87 80 64 99 41 80Z"/>
+  <path fill="#e06137" d="M30 32H41L54 55ZM98 32H87L74 55Z"/>
+  <path fill="#69391e" d="M12 14H33L21 25 13 23ZM116 14H95L107 25 115 23Z"/>
+  <path fill="#f9c574" d="M12 14H33L27 20 13 23ZM116 14H95L101 20 115 23Z"/>
+  <path fill="#fff3c5" d="M12 14H33L29 17H16L13 23ZM116 14H95L99 17H112L115 23Z"/>
+  <path fill="#573322" d="M54 12 64 3 74 12 64 21Z"/>
+  <path fill="#ffdc85" d="M54 10 64 2 74 10 64 18Z"/>
+  <path fill="#cc2931" d="M58 10 64 5 70 10 64 15Z"/>
+  <path fill="#ffc497" d="M58 10 64 5 66 9 64 10Z"/>
+  <path fill="#fff0b4" d="M52 104 64 110 76 104 64 115Z"/>
+  <!-- Winged guard and a fullered blade -->
+  <path fill="#441524" d="M64 17 77 35V57L91 44 102 45 94 66 80 76 77 85 71 83V94L64 102 57 94V83L51 85 48 76 34 66 26 45 37 44 51 57V35Z"/>
+  <path fill="#922e23" d="M41 66 50 76 54 88 43 79 36 69Z"/>
+  <path fill="#e35a2e" d="M87 66 78 76 74 88 85 79 92 69Z"/>
+  <path fill="#f4cc7e" d="M64 20 74 36V67L64 73 54 67V36Z"/>
+  <path fill="#fffdeb" d="M64 20V69L54 64V36Z"/>
+  <path fill="#a3c9df" d="M64 20 74 36V64L64 69Z"/>
+  <path fill="#5c768b" d="M64 31 70 39V64L64 67Z"/>
+  <path fill="#d9edf2" d="M64 31 58 39V64L64 67Z"/>
+  <path fill="#fff8e1" d="M64 20 67 38 64 64 62 38Z"/>
+  <path fill="#f1a944" d="M59 71H69V96L64 100 59 96Z"/>
+  <path fill="#702e26" d="M60 76H68V91H60Z"/>
+  <path fill="#d77d3e" d="M60 79 68 77V80L60 82ZM60 85 68 83V86L60 88Z"/>
+  <path fill="#ffda7a" d="M57 93 64 90 71 93 64 100Z"/>
+  <path fill="#ac5a2b" d="M64 100V94L71 93Z"/>
+  <path fill="#d48532" d="M64 63 79 60 96 46 93 57 87 62 91 62 83 72 74 73 64 81 54 73 45 72 37 62 41 62 35 57 32 46 49 60Z"/>
+  <path fill="#ffdb75" d="M32 46 47 54 54 61 64 63 74 61 81 54 96 46 85 61 75 66 64 71 53 66 43 61Z"/>
+  <path fill="#fff6c7" d="M32 46 47 54 54 61 43 57ZM96 46 81 54 74 61 85 57Z"/>
+  <path fill="#ffcf69" d="M37 62 52 67 56 72 45 69ZM91 62 76 67 72 72 83 69Z"/>
+  <path fill="#713221" d="M51 67 64 56 77 67 64 81Z"/>
+  <path fill="#ffe594" d="M53 67 64 58 75 67 64 78Z"/>
+  <path fill="#b31e31" d="M57 67 64 61 71 67 64 74Z"/>
+  <path fill="#ff6945" d="M57 67 64 61 66 65 64 70Z"/>
+  <path fill="#fff8cc" d="M58 66 64 61 62 66Z"/>
 </svg>

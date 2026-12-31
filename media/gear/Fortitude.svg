@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- Riveted kite shield -->
+  <path fill="#101626" d="M48 1 75 12H91V38L86 58 75 76 48 95 21 76 10 58 5 38V12H21Z"/>
+  <path fill="#a8642a" d="M48 4 74 15H88V38L83 57 72 74 48 92 24 74 13 57 8 38V15H22Z"/>
+  <path fill="#ffd376" d="M48 4 74 15H88V38L83 57 72 71 48 88 24 71 13 57 8 38V15H22Z"/>
+  <path fill="#fff1b2" d="M48 4V13L25 24H16V39L22 59 13 54 8 38V15H22Z"/>
+  <path fill="#d38636" d="M88 15V38L83 57 72 71 65 70 79 42 80 23Z"/>
+  <path fill="#663d2b" d="M48 11 72 21H81V39L76 55 67 68 48 83 29 68 20 55 15 39V21H24Z"/>
+  <path fill="#15355d" d="M48 13 72 23H79V38L74 54 65 67 48 81 31 67 22 54 17 38V23H24Z"/>
+  <path fill="#2378a9" d="M48 13 72 23H79L73 36 48 78 31 66 22 54 17 38V23H24Z"/>
+  <path fill="#6cc9e9" d="M48 13V77L30 62 23 51 17 31V23H24Z"/>
+  <path fill="#a7edff" d="M17 23H24L48 13V18L26 28 17 38Z"/>
+  <path fill="#2382b9" d="M25 30 48 20V71L33 58 25 43Z"/>
+  <path fill="#145386" d="M71 30 48 20V71L63 58 71 43Z"/>
+  <path fill="#0b365d" d="M21 35H37V26L48 18 59 26V35H75L71 53H59V61L48 75 37 61V53H25Z"/>
+  <!-- Raised cross with an enamel centre -->
+  <path fill="#cc8235" d="M40 27 48 21 56 27V37H74L69 51H56V61L48 71 40 61V51H27L22 37H40Z"/>
+  <path fill="#ffe086" d="M40 27 48 21 56 27V37H74L68 46H54L48 68 40 60V47H27L22 37H40Z"/>
+  <path fill="#fffadb" d="M40 27 48 21V43H25L22 37H40ZM48 43 56 37H74L64 43Z"/>
+  <path fill="#fff2ad" d="M40 45 48 49V68L40 60Z"/>
+  <path fill="#74432a" d="M36 43 48 31 60 43 48 55Z"/>
+  <path fill="#007dba" d="M39 43 48 34 57 43 48 52Z"/>
+  <path fill="#6ff2ff" d="M39 43 48 34V44Z"/>
+  <path fill="#c3ffff" d="M48 34 57 43 50 40Z"/>
+  <path fill="#7d4a2d" d="M8 18 13 15 17 20 13 25ZM88 18 83 15 79 20 83 25ZM40 82 48 78 56 82 48 89Z"/>
+  <path fill="#fff1ab" d="M9 18 13 15 16 19 13 21ZM87 18 83 15 80 19 83 21ZM40 82 48 78 56 82 48 84Z"/>
+</svg>

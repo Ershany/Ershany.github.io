@@ -3,8 +3,8 @@
 // Each merged rectangle ends with an RGB triple or a single paint palette index.
 function voxelVertices(encoded, units, palette) {
   const stride = palette ? 12 : 14;
-  const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
-  const data = new DataView(bytes.buffer);
+  const bytes = typeof encoded === "string" ? Uint8Array.from(atob(encoded), char => char.charCodeAt(0)) : encoded;
+  const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const vertices = new Float32Array(bytes.length / stride * 6 * 9);
   let write = 0;
   for (let offset = 0; offset < bytes.length; offset += stride) {
@@ -66,6 +66,7 @@ class VoxelViewer {
       attribute vec3 position, normal, color;
       uniform vec3 origin, flip, target, rightAxis, upAxis, eyeAxis;
       uniform vec2 scale;
+      uniform float nearPlane;
       uniform vec4 rotation;
       vec3 turn(vec3 v) {return v + 2. * cross(rotation.xyz, cross(rotation.xyz,v) + rotation.w*v);}
       varying lowp vec3 ink;
@@ -73,7 +74,7 @@ class VoxelViewer {
         vec3 world = turn(position * flip) + origin;
         vec3 relative = world - target;
         gl_Position = vec4(dot(relative, rightAxis) * scale.x,
-                           dot(relative, upAxis) * scale.y, -dot(relative, eyeAxis) / 32., 1.);
+                           dot(relative, upAxis) * scale.y, (nearPlane - dot(relative, eyeAxis)) / 32. - 1., 1.);
         vec3 n = turn(normal * flip);
         float sun = max(dot(n, normalize(vec3(-.45, .85, .65))), 0.);
         float fill = max(dot(n, eyeAxis), 0.);
@@ -95,7 +96,7 @@ class VoxelViewer {
     gl.useProgram(program);
     this.attributes = ["position", "normal", "color"].map(key => gl.getAttribLocation(program, key));
     this.uniforms = {};
-    for (const key of ["origin", "flip", "target", "rightAxis", "upAxis", "eyeAxis", "scale", "rotation"]) {
+    for (const key of ["origin", "flip", "target", "rightAxis", "upAxis", "eyeAxis", "scale", "rotation", "nearPlane"]) {
       this.uniforms[key] = gl.getUniformLocation(program, key);
     }
     this.uploadMeshes();
@@ -183,7 +184,7 @@ class VoxelViewer {
 
   draw(time) {
     this.frame = 0;
-    const gl = this.gl, canvas = this.canvas;
+    const canvas = this.canvas;
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height || !this.available) return;
     const density = Math.min(devicePixelRatio || 1, 2);
@@ -199,7 +200,13 @@ class VoxelViewer {
       if (Math.abs(delta) > .0005) { this.camera[i] += delta * blend; moving = true; }
       else this.camera[i] = this.goal[i];
     });
-    const [yaw, pitch, x, y, z, zoom] = this.camera;
+    const eye = this.render(this.camera, width, height, w, h, time, this.cabin);
+    this.onFrame(this.project, eye, width, height, this.camera[5]);
+    if (moving) this.request();
+  }
+
+  render([yaw, pitch, x, y, z, zoom], width, height, w, h, time, cabin) {
+    const gl = this.gl;
     const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
     // The source uses Unity's +Z bow and +X starboard. Keep the view from the helm unmirrored.
     const right = [-cy, 0, sy], up = [-sy*sp, cp, -cy*sp], eye = [sy*cp, sp, cy*cp];
@@ -217,6 +224,8 @@ class VoxelViewer {
     gl.uniform3fv(uniforms.rightAxis, right);
     gl.uniform3fv(uniforms.upAxis, up);
     gl.uniform3fv(uniforms.eyeAxis, eye);
+    // Move the near plane inside the companionway when inspecting the lower deck.
+    gl.uniform1f(uniforms.nearPlane, cabin ? 2.25 : 32);
     gl.uniform2f(uniforms.scale, 1 / (half * aspect), 1 / half);
     const drawMesh = (name, position, mirror = 1, rotation = [0,0,0,1]) => {
       const mesh = this.meshes[name];
@@ -231,13 +240,51 @@ class VoxelViewer {
       gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
     };
     this.drawScene(drawMesh, time);
-    this.onFrame(this.project, eye, width, height, zoom);
-    if (moving) this.request();
+    return eye;
   }
 }
 
 class ShipRenderer extends VoxelViewer {
-  halfHeight(aspect) { return Math.max(6.25, 7.3 * aspect); }
+  // Use the current paint and equipment, even when the camera is inside the cabin.
+  portrait() {
+    const image = document.createElement("canvas");
+    image.width = 176;
+    image.height = 128;
+    const w = this.canvas.width, h = this.canvas.height;
+    const scale = Math.min(w / image.width, h / image.height);
+    const width = Math.floor(image.width * scale), height = Math.floor(image.height * scale);
+    if (!width || !height) return "";
+    this.render(this.overviewPose(), width, height, width, height, 0, false);
+    image.getContext("2d").drawImage(this.canvas, 0, h - height, width, height, 0, 0, image.width, image.height);
+    this.request();
+    return image.toDataURL("image/webp", .9);
+  }
+
+  get large() { return this.loadout.hull === "Wayfarer"; }
+  get mounts() { return this.model.mounts[this.loadout.hull]; }
+
+  halfHeight(aspect) {
+    return this.large ? Math.max(6.7, 9.45 * aspect) : Math.max(6.25, 7.3 * aspect);
+  }
+
+  overview() {
+    this.cabin = false;
+    super.overview();
+  }
+
+  orbit(dx, dy) {
+    super.orbit(dx, dy);
+    if (this.cabin) {
+      this.goal[0] = Math.max(-.31, Math.min(.31, this.goal[0]));
+      this.goal[1] = Math.max(-.14, Math.min(.19, this.goal[1]));
+    }
+  }
+
+  zoom(factor) {
+    if (!this.cabin) return super.zoom(factor);
+    this.goal[5] = Math.max(.085, Math.min(.21, this.goal[5] * factor));
+    this.request();
+  }
 
   uploadMeshes() {
     this.meshes = {};
@@ -249,11 +296,11 @@ class ShipRenderer extends VoxelViewer {
     this.repaint();
   }
 
-  // Reuse five buffers for the fitted surfaces. Orbiting and changing weapons
+  // Reuse buffers for the fitted surfaces. Orbiting and changing weapons
   // never rebuild colour data. WebGL restoration starts from the current draft.
   repaint() {
     const { parts, geometry, units, palette, corePalette, paint } = this.model;
-    const { timber, metal, banner, pattern, armour, rudder, core, balloon } = this.loadout;
+    const { hull: frame, timber, metal, banner, pattern, armour, rudder, core, balloon } = this.loadout;
     const shade = (rgb, scale) => rgb.map(c => Math.min(255, Math.round(c * scale)));
     const layer = (name, mesh, colors) => {
       const key = mesh + colors.join();
@@ -275,26 +322,27 @@ class ShipRenderer extends VoxelViewer {
       body[8] = paint.banner[banner];
       body[7] = shade(body[8], .68);
     }
-    layer("Explorer", "Explorer", body);
+    layer("Body", frame, body);
     const hull = body.slice(), plates = parts[armour].id;
     if (plates) {
       hull[13] = plates === 1 ? shade(paint.timber[timber], .88) : paint.metal[plates === 2 ? 2 : 4];
       hull[12] = shade(hull[13], .67);
     }
-    layer("Hull", plates ? "Plated" : "Hull", hull);
+    layer("Hull", frame + (plates ? "Plated" : "Hull"), hull);
     const silk = body.slice(), envelope = parts[balloon].id;
     if (envelope) {
       silk[9] = envelope === 1 ? [201,233,248] : [191,153,104];
       silk[10] = shade(silk[9], 1.12);
       silk[11] = shade(silk[9], .76);
     }
-    layer("Balloon", "Silk" + pattern, silk);
+    layer("Rig", frame + "Rig", silk);
+    layer("Balloon", frame + "Silk" + pattern, silk);
     const tail = body.slice(), fin = parts[rudder].id;
     if (fin) {
       tail[7] = tail[4];
       tail[8] = paint.metal[fin === 1 ? 4 : 3];
     }
-    layer("Tail", "Tail", tail);
+    layer("Tail", frame + "Tail", tail);
     const glass = corePalette.slice(), cell = parts[core].id;
     if (cell) {
       for (let i = 5; i < 10; i++) glass[i] = shade(cell === 1 ? [163,94,249] : [255,156,35], .4 + .21 * (i - 5));
@@ -308,18 +356,33 @@ class ShipRenderer extends VoxelViewer {
       armour: [-1.15, .09, .81], core: [.2, .43, .4], balloon: [-1.24, .1, .9], rudder: [-2.1, .34, .52]
     };
     if (!settings[mount]) return this.overview();
-    const [yaw, pitch, zoom] = settings[mount], [x,y,z] = this.model.mounts[mount];
     const barrel = mount === "port" || mount === "starboard";
-    this.goal = [yaw, pitch, barrel ? x + Math.sign(x) * .55 : x, y + (mount === "core" ? .72 : .32), z, zoom];
+    const [x,y,z] = this.mounts[mount];
+    if (this.large && barrel) settings[mount] = [Math.sign(x) * 1.22, .31, .36];
+    if (this.large && mount === "core") settings.core = [-.1, .06, .15];
+    const [yaw, pitch, zoom] = settings[mount];
+    this.cabin = this.large && mount === "core";
+    const aimX = barrel ? x + Math.sign(x) * .55 : mount === "stern" ? 0 : x;
+    const aimZ = z + (this.large && barrel ? this.mounts.forward[2] / 2 : 0);
+    this.goal = [yaw, pitch, aimX, y + (mount === "core" ? .72 : .32), aimZ, zoom];
+    if (this.cabin) this.camera = this.goal.slice();
     this.request();
   }
 
   drawScene(drawMesh) {
-    const { mounts } = this.model;
-    for (const key of ["Explorer", "Hull", "Balloon", "Tail"]) drawMesh(key, [0,0,0]);
+    const mounts = this.mounts;
+    for (const key of ["Body", "Hull", "Rig", "Balloon", "Tail"]) drawMesh(key, [0,0,0]);
     drawMesh("Core", mounts.core);
-    for (const mount of ["port", "starboard", "stern"]) {
-      drawMesh(this.loadout[mount], mounts[mount], mount === "port" ? -1 : 1);
+    for (const side of ["port", "starboard"]) {
+      const rotation = side === "port" ? -1 : 1;
+      const gun = this.loadout[side];
+      drawMesh(gun, mounts[side], rotation);
+      if (this.large) drawMesh(gun, mounts[side].map((pos, i) => pos + mounts.forward[i]), rotation);
+    }
+    drawMesh(this.loadout.stern, mounts.stern);
+    if (this.large) {
+      const [x,y,z] = mounts.stern;
+      drawMesh(this.loadout.stern, [-x,y,z]);
     }
   }
 }
